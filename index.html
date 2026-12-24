@@ -438,6 +438,19 @@ body{background:#e4e8e1}
 .ob-tip p{line-height:1.5}
 .onboard{gap:9px}
 
+/* ===== V3.4 新手引导细节修正 ===== */
+.ob-steps>div.on span{background:#eef1ea;color:#6a7b70}
+.ob-daylead{font-size:11px;color:var(--soft);line-height:1.45;margin:7px 0 0}
+.ob-calendar .ob-days{margin-top:10px}
+.ob-calendar .ob-daytip{margin-top:7px}
+.ob-daylead{font-size:10.5px;margin:5px 0 0}
+.ob-calendar .ob-days{margin-top:8px}
+.ob-calendar .ob-daytip{margin-top:5px}
+.ob-curve{margin-top:7px}
+.ob-tip p{margin-top:3px}
+.onboard{gap:8px}
+.onboard{padding-bottom:22px}
+
 </style></head><body><div class="shell"><aside class="debugpanel" aria-label="原型调试中心"><div class="brand"><span class="mark">✧</span><div>AI背书神器<br><span class="small">V3.1 · 原型调试中心</span></div></div><p class="devnote">产品评审专用 · 所有学习、导入、录音与购买均为本地模拟，不产生真实扣款、不录制麦克风、不上传资料。</p>
 <div><button class="dev-main" data-debug="fresh">重新体验新用户流程</button><div class="devgrid"><button data-debug="replay">仅重播引导</button><button data-debug="offerReset">重置新人活动</button><button data-debug="offerExpired">隐藏新人活动</button><button data-debug="offerUsed">模拟已结束活动</button><button data-debug="ratingReset">重置评分</button></div></div>
 <div><h3>弹窗测试</h3><div class="devgrid"><button data-debug="offer">预览新人活动</button><button data-debug="rating">预览应用评分</button><button data-debug="ratingReady">模拟评分触发条件</button><button data-debug="retention">预览会员挽留</button><button data-debug="quota">预览额度不足</button><button data-debug="paySuccess">预览购买成功</button><button data-debug="permission">预览权限说明</button><button data-debug="membershipTerms">预览会员与续费说明</button></div></div>
@@ -504,7 +517,7 @@ let last=S.docs.find(d=>!locked(d)&&progress(d)>0)||S.docs.find(d=>!locked(d));
 b='<div class="homelead"><div><h1>今天，记住一点。</h1><p>把你的学习资料变成记忆练习</p></div><button class="streakbadge" '+A("go('checkin')")+'>'+ic('flame')+streak()+' 天</button></div><div class="newhero"><h2>导入资料<br>开启智能背诵</h2><p>照片、文件、笔记都能学</p><button class="heroaction" '+A('importSheet()')+'>'+ic('plus')+' 导入资料 '+ic('right')+'</button></div><div class="importquick">'+quick('camera','拍照导入',"pickFile('拍照')")+quick('file','文件导入','documentOptions()')+quick('edit','输入文字',"newText('手动输入')")+'</div>'+statbar()+section('我的资料','查看全部 ›',"go('personalDocs')")+tabbar(['全部','最近','收藏','古诗文','专业课'],filter,'setFilter')+'<div id="docs">'+homeDocs()+'</div>'+(last?section('继续学习')+'<button class="continue-card" '+A('openDoc('+J(last.id)+')')+'><span class="chipicon">'+ic('book')+'</span><span class="text"><b>'+e(last.title)+'</b><small>已掌握 '+progress(last)+'% · 继续背诵</small></span><span class="goarrow">'+ic('play')+'</span></button>':'')+'<button class="continue-card" '+A("go('chat')")+'><span class="chipicon">'+ic('spark')+'</span><span class="text"><b>AI问问</b><small>讲解知识点，整理记忆口诀</small></span><span class="goarrow">'+ic('right')+'</span></button>';n=true;break}
 case 'library':b=libraryHtml();n=true;break;
 case 'review':{h=header('科学复习',ib('calendar',"go('checkin')",'打卡日历'),true);let due=S.docs.filter(x=>!locked(x)&&(!x.due||x.due<=Date.now())).length, done=S.sessions.filter(x=>x.date===day()&&x.kind==='复习').length,total=due+done;
-b='<div class="reviewtop"><div class="left"><span class="roundtag">今日复习</span><h2>'+due+' 项待巩固</h2><p>已完成 '+done+' 项 · 定时复习让记忆更牢固</p></div><div class="ring" style="--ring:'+(total?Math.round(done/total*100):100)+'%"><div><strong>'+done+'/'+total+'</strong><small>复习进度</small></div></div></div>'+section('待复习资料')+reviewRows()+section('专项训练')+'<div class="grid">'+tile('cards','闪卡复习','主动回忆 · 记忆标记',"go('flashPick')")+tile('quiz','错题本',S.wrong.length+' 道待巩固题目',"go('wrong')")+tile('review','薄弱知识点','强化尚未掌握的内容',"go('weak')")+tile('file','模拟测试','练习与知识检测',"go('quizPick')")+'</div>'+section('记忆曲线')+'<div class="reviewcurve"><h3>间隔复习示意</h3><p class="muted">学习后适时复习，逐步延长记忆保持时间。</p>'+curve()+'</div>';n=true;break}
+b='<div class="reviewtop"><div class="left"><span class="roundtag">今日复习</span><h2>'+due+' 项待巩固</h2><p>已完成 '+done+' 项 · 定时复习让记忆更牢固</p></div><div class="ring" style="--ring:'+(total?Math.round(done/total*100):100)+'%"><div><strong>'+done+'/'+total+'</strong><small>复习进度</small></div></div></div>'+section('待复习资料')+reviewRows()+section('专项训练')+'<div class="grid">'+tile('cards','闪卡复习','主动回忆 · 记忆标记',"go('flashPick')")+tile('quiz','错题本',S.wrong.length+' 道待巩固题目',"go('wrong')")+tile('review','薄弱知识点','强化尚未掌握的内容',"go('weak')")+tile('file','练习测试','练习与知识检测',"go('quizPick')")+'</div>'+section('记忆曲线')+'<div class="reviewcurve"><h3>间隔复习示意</h3><p class="muted">学习后适时复习，逐步延长记忆保持时间。</p>'+curve()+'</div>';n=true;break}
 case 'profile':h=header('我的',ib('settings',"go('settings')",'设置'),true);
 b='<div class="profile"><div class="avatar">'+e(S.name.slice(0,1))+'</div><div style="flex:1"><b style="font-size:22px">'+e(S.name)+'</b><div class="muted">'+(vip()?'VIP 有效期至 '+new Date(S.vipUntil).toLocaleDateString():'普通用户 · 开启学习之旅')+'</div></div>'+ib('edit',"go('settings')",'编辑昵称')+'</div><div class="premium"><span class="small"> AI背书 VIP </span><h2>'+(vip()?'会员权益已开启':'让学习更进一步')+'</h2><p>完整资料库 · AI督背 · 智能出题与闪卡</p>'+btn(vip()?'续费会员':'开通 VIP 会员',"pay('会员权益')",'')+'</div>'+section('我的学习数据','详细报告 ›',"go('stats')")+statbar()+'<div class="profilegroup">'+listitem('calendar','学习打卡','连续学习与成就',"go('checkin')")+listitem('star','我的收藏','资料与闪卡收藏',"go('favorites')")+listitem('clock','学习记录','历史学习活动',"go('history')")+listitem('quiz','错题本',S.wrong.length+' 道已记录错题',"go('wrong')")+'</div>'+section('更多设置')+'<div class="profilegroup">'+listitem('settings','设置与偏好','昵称、提醒与数据管理',"go('settings')")+listitem('help','帮助与反馈','使用说明及反馈',"go('help')")+listitem('shield','会员与续费说明','一次性套餐 · 到期不续费','complianceModal("membershipTerms")')+listitem('shield','隐私政策与用户协议','','go("policy")')+'</div>';n=true;break;
 case 'personalDocs':case 'search':case 'favorites':h=header(route==='favorites'?'我的收藏':route==='search'?'搜索资料':'我的资料',ib('plus','importSheet()','导入'));b=search(query,'setQuery(this.value)')+'<div id="docs">'+personalRows()+'</div>';break;
@@ -529,7 +542,7 @@ case 'stats':h=header('学习报告');b=statbar()+'<div class="card"><div class=
 case 'history':h=header('学习记录');b=S.sessions.length?S.sessions.slice().reverse().map(x=>listitem('clock',x.kind+' · '+(doc(x.id)?.title||'学习任务'),x.date+' · '+Math.round(x.sec/60*10)/10+' 分钟',x.id?'openDoc('+J(x.id)+')':"switchTab('review')")).join(''):'<div class="empty">'+ic('clock')+'<p>暂无记录，开始一次学习吧。</p></div>';break;
 case 'weak':h=header('薄弱知识点');b=S.docs.filter(d=>progress(d)<60).map(d=>listitem('review',d.title,'掌握度 '+progress(d)+'%','openDoc('+J(d.id)+')')).join('')||'<div class="empty">暂无待巩固资料</div>';break;
 case 'wrong':h=header('错题本',btn('AI分析','wrongAnalysis()','link'));b=S.wrong.length?S.wrong.map((w,i)=>'<div class="card"><b>'+e(w.q)+'</b><p class="small danger">你的答案：'+e(w.given||'未作答')+'</p><p class="small success">正确答案：'+e(w.a)+'</p><p class="muted">'+e(w.explain)+'</p>'+btn('重新作答','wrongRedo('+i+')','outline')+'</div>').join(''):'<div class="empty">'+ic('quiz')+'<p>暂无错题，完成测试后自动记录。</p></div>';break;
-case 'settings':h=header('设置与偏好');b='<label class="field">昵称<input value="'+e(S.name)+'" onchange="S.name=this.value.trim()||\'读书人\';save();toast(\'已保存\')"></label><label class="listitem"><span class="text"><b>学习提醒</b><small>按设定时间提醒你复习</small></span><input type="checkbox" '+(S.remind?'checked':'')+' onchange="S.remind=this.checked;save()"></label>'+listitem('shield','会员与续费说明','价格与续费规则（待评审）','complianceModal("membershipTerms")')+listitem('shield','隐私政策与用户协议','原型说明',"go('policy')")+listitem('book','重新体验新手引导','保留资料及体验次数',"S.onboard=false;onstep=0;save();switchTab('home')")+listitem('trash','清除本地学习数据','清除本机保存的学习记录与资料','resetAll()');break;
+case 'settings':h=header('设置与偏好');b='<label class="field">昵称<input value="'+e(S.name)+'" onchange="S.name=this.value.trim()||\'读书人\';save();toast(\'已保存\')"></label><label class="listitem"><span class="text"><b>学习提醒</b><small>按设定时间提醒你复习</small></span><input type="checkbox" '+(S.remind?'checked':'')+' onchange="S.remind=this.checked;save()"></label>'+listitem('shield','会员与续费说明','一次性套餐 · 到期不续费','complianceModal("membershipTerms")')+listitem('shield','隐私政策与用户协议','数据、权限与会员条款',"go('policy')")+listitem('book','重新体验新手引导','保留资料及体验次数',"replayOnboarding()")+listitem('trash','清除本地学习数据','清除本机保存的学习记录与资料','resetAll()');break;
 case 'help':h=header('帮助与反馈');b='<div class="card"><b>关于 AI背书神器</b><p class="muted">专注主动回忆与间隔复习，支持拍照、文档与文字导入、AI 督背、智能闪卡与练习检测。学习资料默认保存在本机，可随时在设置中清除。</p></div><label class="field">问题反馈<textarea id="feedback" placeholder="填写你的问题"></textarea></label>'+btn('提交反馈','saveFeedback()');break;
 case 'policy':h=header('隐私与用户协议');b='<h2>隐私与用户协议</h2><div class="card"><p><b>1. 学习资料与数据</b><br>你导入的资料、笔记与学习记录默认保存在当前设备，未经你主动操作不会上传或分享给第三方；可在「设置与偏好」中随时清除。</p><p><b>2. 权限使用</b><br>拍照导入、文档解析与语音督背会在你主动触发时请求相应权限，仅用于完成识别与比对；你也可以随时改用手动输入。</p><p><b>3. 会员与续费</b><br>会员为一次性购买，到期不续费、不含自动续费；价格与权益以页面展示及结算页为准，订单可通过购买平台查询。</p><p><b>4. 内容与责任</b><br>资料内容仅供个人学习使用，AI 生成结果仅供辅助参考，请结合实际教材核对；未成年人建议在监护人陪同下使用。</p></div>';break;default:h=header('AI背书神器');b='<p>页面不存在</p>'+btn('返回首页',"switchTab('home')")}
 app.innerHTML=status()+h+'<main class="main">'+b+'</main>'+(f?'<div class="fixedbar">'+f+'</div>':'')+(n?nav():'');if(route==='flash')attachSwipe();if(route==='chat')document.querySelector('.main').scrollTop=document.querySelector('.main').scrollHeight}
@@ -603,7 +616,7 @@ function nextQuiz(){let q=qCurrent();if(!q.answers[ctx.index])return toast('请�
 function finishQuiz(){let q=qCurrent(),n=q.partial&&!vip()?Math.min(3,q.questions.length):q.questions.length;if(!q.finished||vip()&&q.partial){for(let i=0;i<n;i++){let x=q.questions[i];if(!correct(x,q.answers[i])&&!S.wrong.some(w=>w.q===x.q&&w.a===x.a))S.wrong.push({...x,given:q.answers[i]||''})}q.finished=true;session('知识测试',n*30,q.doc,.5);save()}go('quizResult',{id:q.doc,qid:q.id})}
 function resumeQuiz(id,index){let q=S.quizzes.find(x=>x.id===id);if(!q)return;showExplain=false;if(route==='quiz'&&ctx.qid===id){ctx.index=index;repaint()}else go('quiz',{id:q.doc,qid:id,index})}
 function restartQuiz(id){let q=S.quizzes.find(x=>x.id===id);if(q.partial&&!vip()&&q.questions.length>3)return pay('解锁完整试题后重练',()=>restartQuiz(id));q.answers={};q.finished=false;save();resumeQuiz(id,0)}
-function wrongAnalysis(){if(!vip())return pay('VIP解锁AI错题分析');modal('AI错题分析','<p class="muted">模拟分析：建议按照原文复习错题涉及的知识，并通过挖空和闪卡进行主动回忆。</p>')}
+function wrongAnalysis(){if(!vip())return pay('VIP解锁AI错题分析');modal('AI错题分析','<p class="muted">分析建议：建议按照原文复习错题涉及的知识，并通过挖空和闪卡进行主动回忆。</p>')}
 function wrongRedo(i){let w=S.wrong[i];modal('错题重练','<p>'+e(w.q)+'</p><label class="field">答案<input id="wrongAnswer"></label>'+btn('提交答案','checkWrong('+i+')'))}
 function checkWrong(i){let w=S.wrong[i],a=document.querySelector('#wrongAnswer').value;if(correct(w,a)){S.wrong.splice(i,1);session('错题复习',30,null,1);closeSheet();repaint();toast('正确，已移出错题')}else modal('再试一次','<p class="muted">参考答案：'+e(w.a)+'</p>'+btn('继续复习','closeSheet()'))}
 function sendChat(){refreshDay();let x=document.querySelector('#chatInput'),q=x.value.trim();if(!q)return;if(!vip()&&S.chatUses>=5)return pay('今日5次AI问问已用完');let d=doc(),response;if(q.includes('口诀'))response='记忆方法（模拟）：先提炼关键词，再用联想串联，最后闭眼尝试复述。'+(d?' 当前资料可从「'+parts(d)[0].slice(0,24)+'」开始。':'');else if(q.includes('总结')||q.includes('概括'))response=d?'资料摘要（模拟摘取）：'+parts(d).slice(0,2).join('\n'):'请先提供需要总结的资料或文本。';else response='针对「'+q+'」，建议先明确概念、理解关键关系，再用自己的话复述。'+(d?' 当前资料原文参考：'+parts(d)[0]:' 你可以继续补充具体学习材料。')+'\n（以上为原型规则模拟，未调用真实AI。）';S.chat.push({role:'me',text:q},{role:'bot',text:response});if(!vip())S.chatUses++;save();repaint()}
@@ -647,7 +660,13 @@ const routeSelect = document.querySelector('#route');
 routeSelect.innerHTML = ROUTES.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('');
 
 let ratingDraft = 0,
-    permissionNext = null;
+    permissionNext = null,
+    pendingModalTimer = null;
+
+function laterModal(fn, ms) {
+    clearTimeout(pendingModalTimer);
+    pendingModalTimer = setTimeout(fn, ms);
+}
 
 function dismissOffer() {
     S.offerDismissed = true;
@@ -675,7 +694,7 @@ function submitRating() {
     save();
     closeSheet();
     updateDebugStatus();
-    toast('感谢你的真实反馈（本地模拟）');
+    toast('感谢你的真实反馈');
 }
 
 function runPermissionNext() {
@@ -689,58 +708,6 @@ function altPermission() {
     permissionNext = null;
     closeSheet();
     setTimeout(() => document.querySelector('#recText')?.focus(), 60);
-}
-
-function complianceModal(kind, opt = {}) {
-    let t = '',
-        body = '',
-        foot = '';
-    if (kind === 'offer') {
-        t = '新人礼 · 限时活动';
-        body = '<div class="card"><div class="info"><b>年度会员 ¥188</b><strong>拟定标准价 ¥398</strong></div><p class="muted">季度会员 ¥88 · 月度会员 ¥38。一次性购买，到期不续费，不含自动续费。</p></div><div class="compliance-note">价格与活动均为待评审方案，并非真实历史成交价；本原型仅做本地演示，不会产生扣款。你也可以继续免费学习。</div>';
-        foot = btn('查看会员方案', 'closeSheet();pay("了解会员权益")', 'primary') + btn('继续免费学习', 'dismissOffer()', 'secondary');
-    } else if (kind === 'rating') {
-        t = '喜欢这次学习体验吗？';
-        body = '<p>请按真实体验打分，也可以稍后再说。你的反馈用于改进产品，本原型仅本地记录。</p><div class="star-row" role="group" aria-label="选择评分">' + [1, 2, 3, 4, 5].map(n => '<button class="' + (n <= ratingDraft ? 'on' : '') + '" aria-label="' + n + '星" aria-pressed="' + (ratingDraft === n) + '" ' + A('setRatingStar(' + n + ')') + '>★</button>').join('') + '</div><p class="muted" style="text-align:center">' + (ratingDraft ? '已选择 ' + ratingDraft + ' 星 · 可重新选择' : '请选择星级') + '</p>';
-        foot = btn('提交评分（模拟）', 'submitRating()', ratingDraft ? 'primary' : 'outline').replace('<button', '<button ' + (ratingDraft ? '' : 'disabled ')) + btn('下次再说', 'dismissRating()', 'secondary');
-    } else if (kind === 'retention') {
-        t = '再看看会员权益？';
-        body = '<div class="card"><b>完整资料库 · AI督背 · 智能出题与闪卡</b><p class="muted">免费版仍可继续导入资料、挖空背诵与打卡学习；会员为一次性套餐，到期不续费。</p></div><div class="compliance-note">本原型不产生真实支付，关闭后可直接返回免费学习，不设额外步骤。</div>';
-        foot = btn('了解会员方案', 'closeSheet();pay("了解会员权益")', 'primary') + btn('继续免费学习', 'leaveRetention()', 'secondary');
-    } else if (kind === 'quota') {
-        t = '今日体验次数已用完';
-        body = '<div class="card"><div class="info"><b>今日剩余 0 次</b><strong>次日刷新</strong></div><p class="muted">免费版每日提供挖空、督背、闪卡、朗读、出题等有限体验；历史学习记录与打卡仍可正常查看。</p></div>';
-        foot = btn('了解会员', 'closeSheet();pay("了解会员权益")', 'primary') + btn('暂不开通', 'closeSheet()', 'secondary');
-    } else if (kind === 'paySuccess') {
-        t = '模拟开通成功';
-        body = '<div class="card"><b>会员权益已更新</b><p class="muted">这是一笔模拟订单，不发生真实支付。套餐为一次性购买，到期不续费，无自动续费。</p></div>';
-        foot = btn('开始学习', 'closeSheet();switchTab("home")', 'primary') + btn('查看会员', 'closeSheet();go("vip")', 'secondary');
-    } else if (kind === 'permission') {
-        t = opt.title || '权限与本地处理说明';
-        body = '<div class="compliance-note">' + e(opt.desc || '本原型不会调用相机、麦克风或上传本地文件，所有导入与录音均为前端模拟。') + '</div><p class="muted">你也可以选择手动输入文字，或直接体验示例资料，不影响核心功能。</p>';
-        foot = btn(opt.confirm || '继续模拟导入', 'runPermissionNext()', 'primary') + btn(opt.alt || '改用手动输入', (opt.alt === '直接填写转写文本' ? 'altPermission()' : 'closeSheet();newText("手动输入")'), 'secondary') + btn('暂不操作', 'closeSheet()', 'link');
-    } else if (kind === 'membershipTerms') {
-        t = '会员与续费说明';
-        body = '<div class="card"><p>1. 当前评审方案包含年度 ¥188、季度 ¥88、月度 ¥38 三档，均为<strong>一次性购买</strong>，到期后不自动续费。</p><p>2. 划线价为拟定标准价，并非真实历史成交价格；价格与额度均待正式评审确认。</p><p>3. 本原型不接入支付接口，不产生真实扣款；正式购买、取消与售后须通过对应应用市场完成。</p><p>4. 关闭会员页面可直接继续免费学习，不设置强制挽留或退出障碍。</p></div>';
-        foot = btn('我知道了', 'closeSheet()', 'primary');
-    } else if (kind === 'loading') {
-        t = 'AI 处理中（状态预览）';
-        body = '<div class="card"><b>正在模拟生成学习内容…</b><p class="muted">原型不接入真实模型，此处用于评审加载态与可中断交互。等待期间可随时取消，不消耗体验次数。</p></div>';
-        foot = btn('取消并返回', 'closeSheet()', 'primary');
-    } else if (kind === 'ocrfail') {
-        t = '资料识别失败（状态预览）';
-        body = '<div class="card"><b>未能识别图片中的文字</b><p class="muted">请检查图片清晰度后重试，也可直接手动输入或粘贴原文。失败不消耗免费解锁额度。</p></div>';
-        foot = btn('改用手动输入', 'closeSheet();newText("手动输入")', 'primary') + btn('返回', 'closeSheet()', 'secondary');
-    } else if (kind === 'aifail') {
-        t = 'AI 生成失败（状态预览）';
-        body = '<div class="card"><b>本次生成未完成</b><p class="muted">可稍后重试，或改用手动挖空、手动创建闪卡等不依赖 AI 的功能。失败不消耗体验次数。</p></div>';
-        foot = btn('重试', 'closeSheet();toast("已返回，请重新操作")', 'primary') + btn('返回', 'closeSheet()', 'secondary');
-    } else if (kind === 'delete') {
-        t = '删除确认（状态预览）';
-        body = '<p>删除后，该条本地学习资料将从当前浏览器移除，无法恢复。此操作仅影响本地演示数据。</p>';
-        foot = btn('确认删除', 'closeSheet();if(S.docs.length){S.docs.shift();save();repaint();toast("已删除本地资料")}', 'primary') + btn('取消', 'closeSheet()', 'secondary');
-    }
-    modal(t, body + foot);
 }
 
 function openCompliance(kind, opt = {}) {
@@ -806,7 +773,7 @@ function jumpRoute(r) {
 const _origConfirmPay = __orig_confirmPay;
 function confirmPay() {
     const p = prices[plan];
-    modal('确认模拟订单', '<div class="card"><div class="info"><b>' + p.label + '</b><strong>¥' + p.sale + '</strong></div><p class="muted">有效期 ' + p.months + ' 个月 · 一次性购买，到期不续费，不含自动续费。</p></div><div class="compliance-note">本地原型测试，不会调用支付接口，也不会产生实际扣款。价格与权益为待评审方案。</div>' + btn('确认模拟购买', 'purchase()', 'primary') + btn('取消', 'closeSheet()', 'outline'));
+    modal('确认订单', '<div class="card"><div class="info"><b>' + p.label + '</b><strong>¥' + p.sale + '</strong></div><p class="muted">有效期 ' + p.months + ' 个月 · 一次性购买，到期不续费，不含自动续费。</p></div><div class="compliance-note">支付金额以结算页为准；开通后可在「我的会员」查看有效期与权益。</div>' + btn('确认支付', 'purchase()', 'primary') + btn('取消', 'closeSheet()', 'outline'));
 }
 
 const _origPurchase = __orig_purchase;
@@ -827,13 +794,13 @@ function closeVip() {
 const _origPickFile = __orig_pickFile;
 function pickFile(source) {
     const desc = {
-        拍照: '本原型不会调用相机，也不会上传照片。选择本地文件后仅展示模拟识别结果，也可直接体验示例。',
-        相册: '本原型不会读取或上传相册图片，仅在当前浏览器预览并展示模拟识别结果。',
-        PDF: '本原型不会上传文档内容，选择本地文件后仅展示模拟解析结果。',
-        Word: '本原型不会上传文档内容，选择本地文件后仅展示模拟解析结果。'
-    }[source] || '本地文件仅在当前浏览器预览，不会上传到服务器。';
+        拍照: '相机仅用于拍摄学习资料并识别文字，未经允许不会上传；你也可以从相册选择或直接手动输入。',
+        相册: '选择相册图片仅用于提取文字，图片不会离开当前设备；也可改用手动输入。',
+        PDF: '文档仅在本机解析为学习资料，不会上传到服务器；也可直接粘贴原文。',
+        Word: '文档仅在本机解析为学习资料，不会上传到服务器；也可直接粘贴原文。'
+    }[source] || '本地文件仅用于提取文字，不会上传到服务器。';
     permissionNext = () => _origPickFile(source);
-    complianceModal('permission', { desc, confirm: '继续模拟导入' });
+    complianceModal('permission', { desc, confirm: '继续导入' });
 }
 
 const _origToggleRecord = __orig_toggleRecord;
@@ -844,9 +811,9 @@ function toggleRecord() {
     }
     permissionNext = () => _origToggleRecord();
     complianceModal('permission', {
-        title: '模拟录音说明',
-        desc: '本原型不会调用麦克风或上传音频。录音计时与识别结果均为前端模拟，请在下方手动填写模拟转写文本以体验比对。',
-        confirm: '继续模拟录音',
+        title: '语音督背说明',
+        desc: '麦克风仅用于背诵时采集语音并比对原文，音频不会上传；你也可直接填写转写文本。',
+        confirm: '开始督背',
         alt: '直接填写转写文本'
     });
 }
@@ -860,9 +827,9 @@ function finishOnboarding() {
     S.retentionDismiss = '';
     onboardVipPending = true;
     save();
-    setTimeout(() => {
+    laterModal(() => {
         switchTab('vip');
-        setTimeout(() => {
+        laterModal(() => {
             if (onboardVipPending) complianceModal('retention');
         }, 180);
     }, 60);
@@ -890,11 +857,12 @@ routeSelect.addEventListener('change', () => jumpRoute(routeSelect.value));
 debugPanel.addEventListener('click', ev => {
     const k = ev.target.closest('[data-debug]')?.dataset.debug;
     if (!k) return;
+    clearTimeout(pendingModalTimer);
     closeSheet();
     if (['offer', 'rating', 'retention', 'quota', 'paySuccess', 'permission', 'membershipTerms', 'loading', 'ocrfail', 'aifail', 'delete'].includes(k)) {
         if (k === 'rating') ratingDraft = 0;
         if (k === 'retention') onboardVipPending = false;
-        if (k === 'permission') complianceModal('permission', { desc: '本原型不会调用相机、麦克风或上传本地文件，所有导入与录音均为前端模拟。' });
+        if (k === 'permission') complianceModal('permission', { desc: '相机与麦克风仅在主动使用时请求权限，用于拍摄资料与语音督背；未经允许不会上传，也可手动输入。' });
         else if (k === 'delete') complianceModal('delete');
         else complianceModal(k);
         return;
@@ -957,7 +925,7 @@ debugPanel.addEventListener('click', ev => {
         S.successDays = [day()];
         save();
         switchTab('home');
-        setTimeout(() => complianceModal('rating'), 120);
+        laterModal(() => complianceModal('rating'), 120);
         toast('已模拟评分触发条件');
     } else if (k === 'free') {
         S.vipUntil = 0;
@@ -1017,6 +985,8 @@ document.addEventListener('keydown', ev => {
 let introGoal = 0,
     introLevel = 1,
     introMinutes = 20,
+    introRevealed = {},
+    introWeek = [1, 1, 1, 1, 1, 0, 0],
     introRecState = 0,
     introRecSec = 0,
     introRecTimer = null,
@@ -1028,6 +998,40 @@ const railCats = [
     ['会计资格考试', 'chart', 3], ['计算机等级考试', 'quiz', 0], ['法考', 'shield', 2],
     ['语言学习', 'chat', 1], ['建造师', 'folder', 3]
 ];
+
+function revealBlank(i) {
+    introRevealed[i] = !introRevealed[i];
+    render();
+}
+
+function setIntroLevel(i) {
+    introLevel = i;
+    introRevealed = {};
+    render();
+}
+
+function setIntroMinutes(m) {
+    introMinutes = m;
+    document.querySelectorAll('.ob-minutes button').forEach(b => b.classList.toggle('active', Number(b.dataset.min) === m));
+    const tag = document.querySelector('#obSummaryMin');
+    if (tag) tag.textContent = '每日 ' + m + ' 分钟';
+}
+
+function toggleIntroDay(i) {
+    introWeek[i] = introWeek[i] ? 0 : 1;
+    const btn = document.querySelector('.ob-days button[data-day="' + i + '"]');
+    if (btn) {
+        btn.classList.toggle('active', !!introWeek[i]);
+        btn.innerHTML = introWeek[i] ? ic('check') : '一二三四五六日'[i];
+    }
+    const n = introWeek.filter(Boolean).length;
+    const cnt = document.querySelector('#obDayCount');
+    if (cnt) cnt.textContent = '已选 ' + n + ' 天 / 周';
+    const tip = document.querySelector('#obDayTip');
+    if (tip) tip.textContent = n ? '已选择每周 ' + n + ' 天，按计划提醒复习' : '请至少选择 1 天，稍后也可调整';
+    const tag = document.querySelector('#obSummaryDays');
+    if (tag) tag.textContent = '每周 ' + n + ' 天';
+}
 
 function startIntroRec() {
     clearInterval(introRecTimer);
@@ -1082,15 +1086,25 @@ function onboarding() {
           + '<div class="ob-card ob-previewcard">' + previews[introChoice] + '</div>'
           + '<div class="ob-section-title">选择导入方式<small>点击预览效果</small></div>'
           + '<div class="introchoices">' + ['拍照', '文件', '文字'].map((x, i) => '<button class="' + (introChoice === i ? 'active' : '') + '" ' + A('introChoice=' + i + ';render()') + '>' + ic(['camera', 'file', 'edit'][i]) + x + '</button>').join('') + '</div>'
-          + '<div class="ob-steps"><div class="on"><span>1</span><b>导入原文</b></div><i></i><div><span>2</span><b>智能分段</b></div><i></i><div><span>3</span><b>生成练习</b></div></div>';
+          + '<div class="ob-steps"><div><span>1</span><b>导入原文</b></div><i></i><div><span>2</span><b>智能分段</b></div><i></i><div><span>3</span><b>生成练习</b></div></div>';
     } else if (onstep === 2) {
+        const blankBtn = (i, word) => '<button class="blank ' + (introRevealed[i] ? 'revealed' : '') + '" ' + A('revealBlank(' + i + ')') + '>' + (introRevealed[i] ? word : '？') + '</button>';
+        const sets = [
+            { name: '简单', tag: '挖空 1 处', hint: '提示：与「喜」相对，感受「不以……不以……」的对称', answer: '「不以己悲」', words: ['悲'], html: '不以物喜，<br>不以己' + blankBtn(0, '悲') + '。' },
+            { name: '普通', tag: '挖空 2 处', hint: '提示：留意「物喜」与「己悲」的对应关系', answer: '「物喜」「悲」', words: ['物喜', '悲'], html: '不以' + blankBtn(0, '物喜') + '，<br>不以己' + blankBtn(1, '悲') + '。' },
+            { name: '困难', tag: '挖空 3 处', hint: '无提示 · 尝试整句主动回忆，逐个点开核对', answer: '「不以」「不以己」「悲」', words: ['不以', '不以己', '悲'], html: blankBtn(0, '不以') + '物喜，<br>' + blankBtn(1, '不以己') + blankBtn(2, '悲') + '。' }
+        ];
+        const set = sets[introLevel];
+        const shown = set.words.filter((_, i) => introRevealed[i]).length;
+        const all = shown === set.words.length;
+        const hint = all ? '✓ 回答正确：' + set.answer + '，再次点击可重新隐藏' : shown ? '已揭开 ' + shown + ' / ' + set.words.length + ' 处，继续回忆剩余内容' : set.hint;
         b = '<div class="ob-stage"><span class="ob-kicker">STEP 03 / 05 · 主动回忆</span><h1>先想一想，<br>再点开答案</h1><p class="lead">智能挖空把「反复看」变成「主动记」，记得更牢。</p></div>'
-          + '<div class="intro-example ob-quiz"><div class="quiz-top"><span class="roundtag">挖空体验 · ' + ['简单', '普通', '困难'][introLevel] + '难度</span><span class="quiz-count">第 1 / 3 题</span></div>'
+          + '<div class="intro-example ob-quiz"><div class="quiz-top"><span class="roundtag">挖空体验 · ' + set.name + '难度</span><span class="quiz-count">' + set.tag + '</span></div>'
           + '<h3>岳阳楼记<small>范仲淹</small></h3>'
-          + '<div class="paragraph">不以物喜，<br>不以己<button class="blank ' + (introAnswer ? 'revealed' : '') + '" ' + A('introAnswer=!introAnswer;render()') + '>' + (introAnswer ? '悲' : '？') + '</button>。</div>'
-          + '<p class="quiz-hint ' + (introAnswer ? 'done' : '') + '">' + (introAnswer ? '✓ 回答正确：「不以己悲」，再次点击可重新隐藏' : '先在脑中回忆，再点击灰色空白处核对答案') + '</p></div>'
-          + '<div class="ob-section-title">选择挖空难度<small>点击切换</small></div>'
-          + '<div class="ob-levels">' + ['简单', '普通', '困难'].map((t, i) => btn(t, 'introLevel=' + i + ';introAnswer=false;render()', introLevel === i ? 'active' : '')).join('') + '</div>'
+          + '<div class="paragraph">' + set.html + '</div>'
+          + '<p class="quiz-hint ' + (all ? 'done' : '') + '">' + hint + '</p></div>'
+          + '<div class="ob-section-title">选择挖空难度<small>点击切换，题目同步变化</small></div>'
+          + '<div class="ob-levels">' + ['简单', '普通', '困难'].map((t, i) => btn(t, 'setIntroLevel(' + i + ')', introLevel === i ? 'active' : '')).join('') + '</div>'
           + '<div class="ob-card ob-tip"><span class="tipicon">' + ic('spark') + '</span><div><b>主动回忆更有效</b><p>先尝试回忆再核对，比反复通读能形成更持久的记忆。</p></div></div>';
     } else if (onstep === 3) {
         let rec = '';
@@ -1115,13 +1129,15 @@ function onboarding() {
         b = '<div class="ob-stage"><span class="ob-kicker">STEP 04 / 05 · AI 督背</span><h1>背得准不准，<br>AI 帮你听</h1><p class="lead">一键开始督背，自动标出遗漏与错读，并给出针对性建议。</p></div>'
           + '<div class="intro-example ob-recpanel">' + rec + '</div>';
     } else {
+        const dayCount = introWeek.filter(Boolean).length;
         b = '<div class="ob-stage"><span class="ob-kicker">STEP 05 / 05 · 坚持复习</span><h1>每天一点，<br>让记忆更长久</h1><p class="lead">按遗忘曲线安排复习，完成学习自动打卡，进步看得见。</p></div>'
-          + '<div class="ob-card ob-calendar"><div class="info"><b>体验每日打卡</b><span class="roundtag">' + introDays + ' / 7 天</span></div>'
-          + '<div class="ob-days">' + ['一', '二', '三', '四', '五', '六', '日'].map((x, i) => '<button class="' + (i < introDays ? 'active' : '') + '" ' + A('introDays=' + (i + 1) + ';render()') + '>' + (i < introDays ? ic('check') : x) + '</button>').join('') + '</div>'
-          + '<p class="ob-daytip">' + (introDays > 1 ? '已连续打卡 ' + introDays + ' 天，保持住这个节奏' : '点击日期，体验连续打卡的成就感') + '</p></div>'
-          + '<div class="ob-card ob-plan"><div class="info"><b>每日复习时长</b><small>稍后可调整</small></div><div class="ob-minutes">' + [10, 20, 30].map(m => btn(m + ' 分钟', 'introMinutes=' + m + ';render()', introMinutes === m ? 'active' : '')).join('') + '</div></div>'
+          + '<div class="ob-card ob-calendar"><div class="info"><b>选择每周打卡天数</b><span class="roundtag" id="obDayCount">已选 ' + dayCount + ' 天 / 周</span></div>'
+          + '<p class="ob-daylead">勾选你方便学习的日子，我们会按计划提醒复习</p>'
+          + '<div class="ob-days">' + ['一', '二', '三', '四', '五', '六', '日'].map((x, i) => '<button data-day="' + i + '" class="' + (introWeek[i] ? 'active' : '') + '" ' + A('toggleIntroDay(' + i + ')') + '>' + (introWeek[i] ? ic('check') : x) + '</button>').join('') + '</div>'
+          + '<p class="ob-daytip" id="obDayTip">' + (dayCount ? '已选择每周 ' + dayCount + ' 天，按计划提醒复习' : '请至少选择 1 天，稍后也可调整') + '</p></div>'
+          + '<div class="ob-card ob-plan"><div class="info"><b>每日复习时长</b><small>稍后可调整</small></div><div class="ob-minutes">' + [10, 20, 30].map(m => '<button data-min="' + m + '" class="' + (introMinutes === m ? 'active' : '') + '" ' + A('setIntroMinutes(' + m + ')') + '>' + m + ' 分钟</button>').join('') + '</div></div>'
           + '<div class="ob-card ob-tip"><span class="tipicon">' + ic('chart') + '</span><div><b>按遗忘曲线安排复习</b><div class="ob-curve"><span>第 1 天</span><span>第 3 天</span><span>第 7 天</span><span>第 15 天</span></div><p>在即将遗忘时提醒你回顾，把短期记忆变成长期记忆。</p></div></div>'
-          + '<div class="ob-card ob-summary"><div class="info"><b>你的学习档案已就绪</b><span class="roundtag">可随时调整</span></div><div class="ob-summary-tags"><span>目标 · ' + goals[introGoal][1] + '</span><span>每日 ' + introMinutes + ' 分钟</span><span>本周 ' + introDays + ' 天</span></div></div>';
+          + '<div class="ob-card ob-summary"><div class="info"><b>你的学习档案已就绪</b><span class="roundtag">可随时调整</span></div><div class="ob-summary-tags"><span>目标 · ' + goals[introGoal][1] + '</span><span id="obSummaryMin">每日 ' + introMinutes + ' 分钟</span><span id="obSummaryDays">每周 ' + dayCount + ' 天</span></div></div>';
     }
     return '<div class="header onboardhead">' + (onstep ? ib('back', 'onstep--;render()', '上一步') : '<div class="intro-back-placeholder"></div>') + '<div class="dots">' + [0, 1, 2, 3, 4].map(i => '<i class="' + (i === onstep ? 'active' : '') + '"></i>').join('') + '</div>' + btn('跳过', 'finishOnboarding()', 'link') + '</div>'
          + '<div class="ob-progress"><i style="width:' + ((onstep + 1) * 20) + '%"></i></div>'
@@ -1174,6 +1190,20 @@ function stayVip() {
     updateDebugStatus();
 }
 
+function replayOnboarding() {
+    clearInterval(introRecTimer);
+    introRecTimer = null;
+    introRecState = 0;
+    introRecSec = 0;
+    introRevealed = {};
+    introWeek = [1, 1, 1, 1, 1, 0, 0];
+    onboardVipPending = false;
+    S.onboard = false;
+    onstep = 0;
+    save();
+    switchTab('home');
+}
+
 function complianceModal(kind, opt = {}) {
     let t = '',
         body = '',
@@ -1203,7 +1233,7 @@ function complianceModal(kind, opt = {}) {
              + '<div class="retain-offer"><div><b>年度会员 ¥188</b><br><small>季度 ¥88 · 月度 ¥38 · 一次性购买，到期不续费</small></div><span class="roundtag">按需选择</span></div>'
              + '<div class="compliance-note">不含自动续费；关闭后仍可继续使用免费学习功能。</div>';
         foot = btn('查看会员方案', 'stayVip()', 'primary') + btn('继续免费学习', 'leaveRetention()', 'secondary');
-        closeAction = 'leaveRetention()';
+        closeAction = 'stayVip()';
     } else if (kind === 'quota') {
         t = '今日体验次数已用完';
         body = '<div class="card"><div class="info"><b>明日 0 点自动刷新</b><strong>今日剩余 0 次</strong></div><p class="muted">免费版每日可体验挖空、督背、闪卡、朗读与出题；已保存的学习记录与打卡随时可查。</p></div>';
@@ -1253,7 +1283,7 @@ function leaveRetention() {
     closeSheet();
     updateDebugStatus();
     _origCloseVip();
-    if (invite) setTimeout(() => {
+    if (invite) laterModal(() => {
         if (!document.querySelector('#app .panel') && !S.rating) {
             ratingDraft = 0;
             complianceModal('rating');
