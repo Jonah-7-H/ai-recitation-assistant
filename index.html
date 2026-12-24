@@ -262,6 +262,182 @@ body{background:#e4e8e1}
 .intro-score .chipicon{background:var(--green);color:#fff}
 .nav button.active:before{top:-10px;width:22px;height:3px;border-radius:3px;background:var(--green)}
 
+/* ===== V3.3 视觉升级：饱满五步引导 / 督背动画 / 单次挽留与评分弹窗 ===== */
+.intro-back-placeholder{width:36px;height:36px;flex:none}
+.onboardhead{position:relative}
+.ob-progress{height:3px;background:#e8ece4;flex:none}
+.ob-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .35s ease}
+.onboard{padding:18px 20px 24px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(120% 40% at 50% 0%,#edf3ec 0%,var(--bg) 62%)}
+.ob-stage{position:relative;padding:4px 2px 2px}
+.ob-kicker{font-size:11px;padding:6px 11px;margin-bottom:11px;letter-spacing:.4px}
+.onboard h1{font-size:30px;line-height:1.28;letter-spacing:-.9px;margin:0 0 9px;color:#1a3329}
+.onboard .lead{font-size:13.5px;line-height:1.7;margin:0}
+.ob-section-title{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;font-weight:850;color:#2b4037;margin:2px 0 -2px}
+.ob-section-title small{font-size:11px;color:var(--soft);font-weight:600}
+.ob-card{margin:0;padding:15px 16px}
+.ob-tip{display:flex;gap:11px;align-items:flex-start;background:linear-gradient(120deg,#f3f7f1,#fbfaf4);border-color:#dce7dd}
+.ob-tip .tipicon{width:34px;height:34px;border-radius:11px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none}
+.ob-tip .tipicon .icon{width:18px;height:18px}
+.ob-tip b{font-size:13px;color:#254237}
+.ob-tip p{font-size:11.5px;color:var(--soft);line-height:1.6;margin:4px 0 0}
+.ob-flow{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:11px;font-weight:700;color:#5f7367}
+.ob-flow i{width:16px;height:1px;background:#cfd8cf;flex:1;margin:0 6px}
+.ob-goals{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.ob-goal{position:relative;min-height:118px;padding:14px 13px;gap:8px;border-radius:16px}
+.ob-goal-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)}
+.ob-goal-icon.tone-gold{background:var(--gold-soft);color:var(--gold)}
+.ob-goal-icon.tone-sage{background:#e7efe8;color:#3f7259}
+.ob-goal-icon.tone-warm{background:#f6eee4;color:#a56a45}
+.ob-goal-icon .icon{width:21px;height:21px}
+.ob-goal b{font-size:15px}
+.ob-goal small{font-size:11.5px;line-height:1.45}
+.ob-check{position:absolute;right:10px;top:10px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center}
+.ob-check .icon{width:12px;height:12px}
+.ob-goal.active .ob-check{display:grid}
+.ob-previewcard{padding:12px;background:linear-gradient(140deg,#f3f7f1,#fdfbf6)}
+.ob-view{height:196px;position:relative;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.view-cam{background:#193b30}
+.cam-frame{width:82%;height:78%;position:relative;border-radius:10px;display:grid;place-items:center}
+.corner{position:absolute;width:16px;height:16px;border:2px solid #c8e2d2}
+.corner.tl{left:0;top:0;border-right:0;border-bottom:0;border-radius:4px 0 0 0}
+.corner.tr{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 4px 0 0}
+.corner.bl{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 4px}
+.corner.br{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 4px 0}
+.cam-paper{width:112px;height:132px;background:#fffdf8;border-radius:7px;padding:16px 12px;box-shadow:0 8px 22px #0003;transform:rotate(-2deg)}
+.cam-paper b{display:block;font-size:13px;color:#2a4438;margin-bottom:10px}
+.cam-paper i{display:block;height:6px;border-radius:3px;background:#dce6dd;margin-bottom:7px}
+.cam-paper i:nth-child(3){width:82%}
+.cam-paper i:nth-child(4){width:68%}
+.cam-paper i:nth-child(5){width:90%}
+.view-doc{background:linear-gradient(135deg,#e7efe8,#d9e8de)}
+.doc-page{width:132px;height:158px;background:#fff;border-radius:8px;padding:14px 12px;box-shadow:0 10px 24px #23574822;transform:rotate(2deg)}
+.doc-head{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--soft);margin-bottom:10px}
+.doc-head .icon{width:11px;height:11px}
+.doc-page b{display:block;font-size:13px;color:#2a4438;margin-bottom:10px}
+.doc-page i{display:block;height:6px;border-radius:3px;background:#e4ebe4;margin-bottom:7px}
+.doc-page i:nth-child(4){width:76%}
+.doc-page i:nth-child(5){width:88%}
+.view-text{background:linear-gradient(135deg,#f7f0dc,#fbf7e9)}
+.text-page{width:86%;background:#fff;border-radius:10px;padding:14px 15px;box-shadow:0 8px 20px #8d632d1a}
+.text-page b{display:block;font-size:11px;color:var(--gold);margin-bottom:8px}
+.text-page p{font-size:12.5px;line-height:1.75;color:#3d4f45;margin:0}
+.view-badge{position:absolute;left:12px;bottom:10px;background:#ffffffeb;color:#2a4438;border-radius:20px;padding:5px 10px;font-size:10.5px;font-weight:800;box-shadow:0 2px 8px #0002}
+.introchoices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.introchoices button{padding:12px 6px;font-size:13px;font-weight:800;gap:6px;border-radius:13px}
+.introchoices .icon{width:19px;height:19px}
+.ob-steps{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 10px}
+.ob-steps>div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--soft)}
+.ob-steps>div span{width:22px;height:22px;border-radius:50%;background:#eef1ea;color:#6a7b70;display:grid;place-items:center;font-size:11px;font-weight:800}
+.ob-steps>div.on span{background:var(--green);color:#fff}
+.ob-steps>div b{font-weight:700}
+.ob-steps>i{height:1px;flex:1;background:#dbe2d9;margin:0 8px;align-self:center}
+.intro-example{margin:0;padding:16px}
+.ob-quiz .quiz-top{display:flex;align-items:center;justify-content:space-between}
+.quiz-count{font-size:11px;color:var(--soft);font-weight:700}
+.ob-quiz h3{font-size:17px;display:flex;align-items:baseline;gap:7px;margin:13px 0 8px}
+.ob-quiz h3 small{font-size:11px;color:var(--soft);font-weight:600}
+.intro-example .paragraph{font-size:25px;line-height:1.95;padding:6px 0 2px}
+.blank{font-size:27px;padding:0 8px;border-bottom-width:3px}
+.quiz-hint{font-size:12px;color:var(--soft);background:#f5f7f2;border-radius:10px;padding:10px 12px;margin:12px 0 0;line-height:1.55}
+.quiz-hint.done{background:var(--green-soft);color:var(--green);font-weight:700}
+.ob-levels{margin:0;gap:8px}
+.ob-levels button{padding:11px 4px;font-size:13px;border-radius:11px}
+.ob-recpanel{text-align:center;padding:16px}
+.ob-recource{background:#f6f8f3;border-radius:13px;padding:13px 14px;text-align:center}
+.ob-recource p{font-size:21px;font-weight:800;letter-spacing:1px;margin:9px 0 5px;color:#223b31}
+.ob-recource small{font-size:11px;color:var(--soft)}
+.ob-micwrap{position:relative;width:132px;height:132px;margin:16px auto 6px;display:grid;place-items:center}
+.mic-ring{position:absolute;inset:6px;border-radius:50%;border:1px solid #c9ded0;background:var(--green-soft);opacity:.65}
+.mic-ring.r2{inset:-8px;opacity:.35}
+.mic-ring.live{animation:ringOut 1.5s ease-out infinite}
+.mic-ring.r2.live{animation-delay:.5s}
+.ob-mic{position:relative;z-index:1;width:88px;height:88px;padding:0;border:0;cursor:pointer}
+.ob-mic .icon{width:34px;height:34px}
+.ob-mic.live{background:var(--gold);animation:pulse 1.2s infinite}
+.ob-rectip{font-size:12px;color:var(--soft);line-height:1.65;margin:8px 0 0}
+.wave-bars{height:34px;display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:2px}
+.wave-bars i{width:4px;height:10px;border-radius:4px;background:var(--green2);animation:waveBeat .85s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes waveBeat{0%{height:7px;opacity:.5}100%{height:30px;opacity:1}}
+@keyframes ringOut{0%{transform:scale(.92);opacity:.65}100%{transform:scale(1.28);opacity:0}}
+.ob-rectime{font-size:24px;font-weight:850;letter-spacing:1px;color:var(--green);font-variant-numeric:tabular-nums;margin-top:2px}
+.ob-rectrack{height:5px;border-radius:5px;background:#e8ede5;max-width:190px;margin:9px auto 0;overflow:hidden}
+.ob-rectrack i{display:block;height:100%;width:8%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width 1s linear}
+.ob-stopbtn{margin-top:14px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:13px;font-weight:800;cursor:pointer}
+.ob-report{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:4px;animation:reportIn .4s ease both}
+.ob-report>div{background:#f4f7f2;border-radius:13px;padding:12px 8px;text-align:center}
+.ob-report .score-main{background:linear-gradient(135deg,#235748,#357c62);color:#fff}
+.ob-report strong{display:block;font-size:22px;color:var(--green);font-weight:900;line-height:1.2}
+.ob-report .score-main strong{font-size:32px;color:#fff}
+.ob-report small{font-size:10.5px;color:var(--soft)}
+.ob-report .score-main small{color:#d6e9dc}
+@keyframes reportIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+.ob-compare{display:flex;align-items:center;justify-content:center;gap:2px;background:#fbfaf4;border:1px solid var(--line);border-radius:12px;padding:12px 8px;margin-top:10px;font-size:18px;font-weight:800;animation:reportIn .45s .08s ease both}
+.ob-compare .ok{color:#2a4438}
+.ob-compare .miss{color:#a2ada4}
+.ob-compare .miss em{font-style:normal;color:#fff;background:#c98a2e;border-radius:4px;padding:0 3px}
+.ob-suggest{background:var(--green-soft);border-radius:11px;padding:10px 12px;margin-top:10px;text-align:left;animation:reportIn .5s .14s ease both}
+.ob-suggest b{font-size:12px;color:var(--green)}
+.ob-suggest p{font-size:11.5px;color:#476153;line-height:1.6;margin:4px 0 0}
+.ob-retry{margin-top:12px;background:#fff;border:1px solid var(--line);color:var(--green);border-radius:11px;padding:10px 18px;font-size:12px;font-weight:800;cursor:pointer}
+.ob-days{gap:6px;margin-top:13px}
+.ob-days button{min-height:50px;font-size:14px;border-radius:12px}
+.ob-days button .icon{width:19px;height:19px}
+.ob-daytip{font-size:11.5px;color:var(--soft);margin:10px 0 0}
+.ob-minutes button{padding:12px 4px;font-size:13px;border-radius:11px}
+.ob-curve{display:flex;align-items:center;justify-content:space-between;margin:10px 0 0;position:relative}
+.ob-curve:before{content:"";position:absolute;left:12%;right:12%;top:11px;height:2px;background:#cfe0d4}
+.ob-curve span{position:relative;z-index:1;background:#fff;border:2px solid var(--green);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;color:var(--green)}
+/* 弹窗：单次挽留 + 好评 */
+.retain-hero{padding:18px 17px;margin-bottom:12px}
+.retain-hero h4{font-size:21px;line-height:1.3}
+.retain-hero p{font-size:12px;line-height:1.55;padding-right:44px}
+.retain-seal{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#ffffff29;display:grid;place-items:center;color:#f4e3bf}
+.retain-seal .icon{width:22px;height:22px}
+.retain-perks{grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.retain-perk{display:flex;align-items:center;gap:8px;padding:10px 9px;border-radius:12px}
+.perkicon{width:32px;height:32px;border-radius:10px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none}
+.perkicon .icon{width:17px;height:17px}
+.retain-perk b{display:block;font-size:11.5px;color:#2b4438}
+.retain-perk small{display:block;font-size:10px;color:var(--soft);margin-top:2px;line-height:1.35}
+.retain-compare{margin:10px 0}
+.retain-compare div{padding:11px 8px}
+.rating-hero{background:linear-gradient(130deg,#1f4b3d,#357c62);color:#fff;border-radius:16px;padding:16px 17px;margin-bottom:10px;position:relative;overflow:hidden}
+.rating-hero:after{content:"";position:absolute;right:-20px;top:-30px;width:110px;height:110px;border-radius:50%;border:1px solid #ffffff2c}
+.rating-hero .tag{font-size:10px;font-weight:800;color:#d6e9dc;letter-spacing:1px}
+.rating-hero h4{font-size:20px;font-weight:850;margin:6px 0 4px}
+.rating-hero p{font-size:12px;color:#d9ebe0;margin:0;line-height:1.5}
+#app .sheet .star-row{gap:10px;margin:14px 0 6px}
+#app .sheet .star-row button{font-size:38px;transition:transform .15s}
+#app .sheet .star-row button.on{transform:scale(1.08)}
+.rating-status{text-align:center;font-size:12px;color:var(--soft);margin:0 0 10px}
+
+/* ===== V3.3 收尾：督背实时转写 / 逐句对照 / 学习档案 / 全局墨绿统一 ===== */
+.ob-live-line{background:#f6f8f3;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;text-align:left}
+.ob-live-line span{font-size:10px;font-weight:800;color:var(--green);letter-spacing:.5px}
+.ob-live-line p{font-size:15px;font-weight:800;color:#2a4438;margin:5px 0 3px}
+.ob-live-line small{font-size:10.5px;color:var(--soft)}
+.ob-lines{background:#fbfaf4;border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin-top:10px;animation:reportIn .48s .1s ease both}
+.ob-lines>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;font-size:14px;font-weight:800}
+.ob-lines>div+div{border-top:1px dashed #e2e6dc}
+.ob-lines em{font-style:normal;font-size:11px;font-weight:700;color:var(--soft)}
+.ob-lines .ok{color:#2a4438}
+.ob-lines .miss{color:#b07a2e}
+.ob-summary{padding:14px 16px}
+.ob-summary .info{margin-bottom:8px}
+.ob-summary-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px dashed #e5e9e0}
+.ob-summary-row span{color:var(--soft)}
+.ob-summary-row b{color:#2a4438;font-weight:800}
+.viphero{background:linear-gradient(125deg,#1f4b3d,#2f7a61 75%,#3b8d70)!important}
+.viphero p{color:#d9ebe0!important}
+.debugpanel .dev-main{background:#235748!important}
+.debugpanel .dev-main:hover{filter:brightness(1.1)}
+.onboard{gap:10px}
+.ob-summary-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ob-summary-tags span{background:#f4f7f2;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;color:#3d5b4c}
+.onboard .ob-card{padding:13px 15px}
+.ob-tip p{line-height:1.5}
+.onboard{gap:9px}
+
 </style></head><body><div class="shell"><aside class="debugpanel" aria-label="原型调试中心"><div class="brand"><span class="mark">✧</span><div>AI背书神器<br><span class="small">V3.1 · 原型调试中心</span></div></div><p class="devnote">产品评审专用 · 所有学习、导入、录音与购买均为本地模拟，不产生真实扣款、不录制麦克风、不上传资料。</p>
 <div><button class="dev-main" data-debug="fresh">重新体验新用户流程</button><div class="devgrid"><button data-debug="replay">仅重播引导</button><button data-debug="offerReset">重置新人活动</button><button data-debug="offerExpired">隐藏新人活动</button><button data-debug="offerUsed">模拟已结束活动</button><button data-debug="ratingReset">重置评分</button></div></div>
 <div><h3>弹窗测试</h3><div class="devgrid"><button data-debug="offer">预览新人活动</button><button data-debug="rating">预览应用评分</button><button data-debug="ratingReady">模拟评分触发条件</button><button data-debug="retention">预览会员挽留</button><button data-debug="quota">预览额度不足</button><button data-debug="paySuccess">预览购买成功</button><button data-debug="permission">预览权限说明</button><button data-debug="membershipTerms">预览会员与续费说明</button></div></div>
@@ -502,14 +678,6 @@ function submitRating() {
     toast('感谢你的真实反馈（本地模拟）');
 }
 
-function leaveRetention() {
-    S.retentionDismiss = day();
-    save();
-    closeSheet();
-    updateDebugStatus();
-    _origCloseVip();
-}
-
 function runPermissionNext() {
     const fn = permissionNext;
     permissionNext = null;
@@ -638,7 +806,7 @@ function jumpRoute(r) {
 const _origConfirmPay = __orig_confirmPay;
 function confirmPay() {
     const p = prices[plan];
-    modal('确认订单', '<div class="card"><div class="info"><b>' + p.label + '</b><strong>¥' + p.sale + '</strong></div><p class="muted">有效期 ' + p.months + ' 个月 · 一次性购买，到期不续费，不含自动续费。</p></div><div class="compliance-note">会员为一次性购买，到期不续费、不含自动续费；支付金额以结算页为准。</div>' + btn('确认支付', 'purchase()', 'primary') + btn('取消', 'closeSheet()', 'outline'));
+    modal('确认模拟订单', '<div class="card"><div class="info"><b>' + p.label + '</b><strong>¥' + p.sale + '</strong></div><p class="muted">有效期 ' + p.months + ' 个月 · 一次性购买，到期不续费，不含自动续费。</p></div><div class="compliance-note">本地原型测试，不会调用支付接口，也不会产生实际扣款。价格与权益为待评审方案。</div>' + btn('确认模拟购买', 'purchase()', 'primary') + btn('取消', 'closeSheet()', 'outline'));
 }
 
 const _origPurchase = __orig_purchase;
@@ -649,20 +817,23 @@ function purchase() {
 
 const _origCloseVip = __orig_closeVip;
 function closeVip() {
-    if (!vip() && S.retentionDismiss !== day()) complianceModal('retention');
-    else _origCloseVip();
+    if (onboardVipPending) {
+        leaveRetention();
+        return;
+    }
+    _origCloseVip();
 }
 
 const _origPickFile = __orig_pickFile;
 function pickFile(source) {
     const desc = {
-        拍照: '相机仅用于拍摄学习资料并识别文字，未经允许不会上传；你也可以从相册选择或直接手动输入。',
-        相册: '选择相册图片仅用于提取文字，图片不会离开当前设备；也可改用手动输入。',
-        PDF: '文档仅在本机解析为学习资料，不会上传到服务器；也可直接粘贴原文。',
-        Word: '文档仅在本机解析为学习资料，不会上传到服务器；也可直接粘贴原文。'
+        拍照: '本原型不会调用相机，也不会上传照片。选择本地文件后仅展示模拟识别结果，也可直接体验示例。',
+        相册: '本原型不会读取或上传相册图片，仅在当前浏览器预览并展示模拟识别结果。',
+        PDF: '本原型不会上传文档内容，选择本地文件后仅展示模拟解析结果。',
+        Word: '本原型不会上传文档内容，选择本地文件后仅展示模拟解析结果。'
     }[source] || '本地文件仅在当前浏览器预览，不会上传到服务器。';
     permissionNext = () => _origPickFile(source);
-    complianceModal('permission', { desc, confirm: '继续导入' });
+    complianceModal('permission', { desc, confirm: '继续模拟导入' });
 }
 
 const _origToggleRecord = __orig_toggleRecord;
@@ -673,21 +844,28 @@ function toggleRecord() {
     }
     permissionNext = () => _origToggleRecord();
     complianceModal('permission', {
-        title: '语音督背说明',
-        desc: '麦克风仅用于背诵时采集语音并比对原文，音频不会上传；你也可直接填写转写文本。',
-        confirm: '开始督背',
+        title: '模拟录音说明',
+        desc: '本原型不会调用麦克风或上传音频。录音计时与识别结果均为前端模拟，请在下方手动填写模拟转写文本以体验比对。',
+        confirm: '继续模拟录音',
         alt: '直接填写转写文本'
     });
 }
 
 const _origFinishOnboarding = __orig_finishOnboarding;
 function finishOnboarding() {
+    clearInterval(introRecTimer);
+    introRecTimer = null;
     _origFinishOnboarding();
-    if (!S.offerAt && !S.offerDismissed) {
-        S.offerAt = Date.now();
-        save();
-        setTimeout(() => complianceModal('offer'), 140);
-    }
+    S.offerAt = Date.now();
+    S.retentionDismiss = '';
+    onboardVipPending = true;
+    save();
+    setTimeout(() => {
+        switchTab('vip');
+        setTimeout(() => {
+            if (onboardVipPending) complianceModal('retention');
+        }, 180);
+    }, 60);
 }
 
 const _origSession = __orig_session;
@@ -696,13 +874,6 @@ function session(kind, sec = 60, id = ctx.id, score = 1) {
     if (!S.successDays.includes(day())) {
         S.successDays.push(day());
         save();
-    }
-    if (!S.rating && S.ratingInvites.length < 2 && S.ratingDismiss !== day() && S.successDays.length >= 2) {
-        S.ratingInvites.push(day());
-        save();
-        setTimeout(() => {
-            if (!document.querySelector('.panel')) complianceModal('rating');
-        }, 400);
     }
 }
 
@@ -722,7 +893,8 @@ debugPanel.addEventListener('click', ev => {
     closeSheet();
     if (['offer', 'rating', 'retention', 'quota', 'paySuccess', 'permission', 'membershipTerms', 'loading', 'ocrfail', 'aifail', 'delete'].includes(k)) {
         if (k === 'rating') ratingDraft = 0;
-        if (k === 'permission') complianceModal('permission', { desc: '相机与麦克风仅在主动使用时请求权限，用于拍摄资料与语音督背；未经允许不会上传，也可手动输入。' });
+        if (k === 'retention') onboardVipPending = false;
+        if (k === 'permission') complianceModal('permission', { desc: '本原型不会调用相机、麦克风或上传本地文件，所有导入与录音均为前端模拟。' });
         else if (k === 'delete') complianceModal('delete');
         else complianceModal(k);
         return;
@@ -732,6 +904,11 @@ debugPanel.addEventListener('click', ev => {
         for (const [dk, dv] of Object.entries(complianceDefaults)) S[dk] = structuredClone(dv);
         save();
         onstep = 0;
+        introRecState = 0;
+        introRecSec = 0;
+        clearInterval(introRecTimer);
+        introRecTimer = null;
+        onboardVipPending = false;
         stack = [];
         ctx = {};
         route = 'home';
@@ -741,6 +918,11 @@ debugPanel.addEventListener('click', ev => {
     } else if (k === 'replay') {
         S.onboard = false;
         onstep = 0;
+        introRecState = 0;
+        introRecSec = 0;
+        clearInterval(introRecTimer);
+        introRecTimer = null;
+        onboardVipPending = false;
         save();
         switchTab('home');
     } else if (k === 'offerReset') {
@@ -815,6 +997,11 @@ debugPanel.addEventListener('click', ev => {
         for (const [dk, dv] of Object.entries(complianceDefaults)) S[dk] = structuredClone(dv);
         save();
         onstep = 0;
+        introRecState = 0;
+        introRecSec = 0;
+        clearInterval(introRecTimer);
+        introRecTimer = null;
+        onboardVipPending = false;
         stack = [];
         ctx = {};
         route = 'home';
@@ -826,12 +1013,14 @@ document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') closeSheet();
 });
 
-/* ===== 产品化体验升级：五步互动引导 / 丰满资料库 + 滑动图标条 / 分层会员挽留 ===== */
+/* ===== 产品化体验升级：饱满五步互动引导 / 丰满资料库 + 滑动图标条 / 单次会员挽留 ===== */
 let introGoal = 0,
     introLevel = 1,
-    introLive = false,
     introMinutes = 20,
-    retentionStage = 0;
+    introRecState = 0,
+    introRecSec = 0,
+    introRecTimer = null,
+    onboardVipPending = false;
 
 const railCats = [
     ['全部', 'spark', 0], ['小学', 'book', 1], ['初中', 'book', 0], ['高中', 'library', 2],
@@ -840,26 +1029,104 @@ const railCats = [
     ['语言学习', 'chat', 1], ['建造师', 'folder', 3]
 ];
 
+function startIntroRec() {
+    clearInterval(introRecTimer);
+    introRecState = 1;
+    introRecSec = 0;
+    render();
+    introRecTimer = setInterval(() => {
+        introRecSec++;
+        const el = document.querySelector('#obRecSec');
+        if (el) el.textContent = '00:' + (introRecSec < 10 ? '0' : '') + introRecSec;
+        const p = document.querySelector('#obRecBar');
+        if (p) p.style.width = Math.min(100, 8 + introRecSec * 5) + '%';
+    }, 1000);
+}
+
+function stopIntroRec() {
+    clearInterval(introRecTimer);
+    introRecTimer = null;
+    introRecState = 2;
+    render();
+}
+
+function resetIntroRec() {
+    clearInterval(introRecTimer);
+    introRecTimer = null;
+    introRecState = 0;
+    introRecSec = 0;
+    render();
+}
+
 function onboarding() {
     let b = '';
     const goals = [
-        ['award', '考前冲刺', '高频考点 · 高效记忆'],
-        ['book', '日常积累', '每日篇目 · 稳步提升'],
-        ['library', '职业备考', '系统梳理 · 专题巩固'],
-        ['star', '兴趣学习', '古文诗词 · 随心背诵']
+        ['award', '考前冲刺', '高频考点 · 高效记忆', 'tone-gold'],
+        ['book', '日常积累', '每日篇目 · 稳步提升', 'tone-green'],
+        ['library', '职业备考', '系统梳理 · 专题巩固', 'tone-sage'],
+        ['star', '兴趣学习', '古文诗词 · 随心背诵', 'tone-warm']
     ];
     if (onstep === 0) {
-        b = '<span class="ob-kicker">STEP 01 · 了解你的目标</span><h1>你想用背书<br>解决什么问题？</h1><p class="lead">选择当前最贴合的目标，我们会为你优先推荐合适的资料与复习节奏。</p><div class="ob-goals">' + goals.map((g, i) => '<button class="ob-goal ' + (introGoal === i ? 'active' : '') + '" ' + A('introGoal=' + i + ';render()') + '>' + ic(g[0]) + '<b>' + g[1] + '</b><small>' + g[2] + '</small></button>').join('') + '</div><div class="ob-card"><div class="info"><b>随时可改</b><span class="roundtag">个性化推荐</span></div><p class="muted" style="margin:8px 0 0">稍后可在「设置与偏好」中调整学习目标。</p></div>';
+        b = '<div class="ob-stage"><span class="ob-kicker">STEP 01 / 05 · 了解你的目标</span><h1>你想用背书<br>解决什么问题？</h1><p class="lead">选一个最贴合当下的目标，我们会为你安排合适的资料与复习节奏。</p></div>'
+          + '<div class="ob-section-title">选择学习目标<small>单选 · 随时可改</small></div>'
+          + '<div class="ob-goals">' + goals.map((g, i) => '<button class="ob-goal ' + (introGoal === i ? 'active' : '') + '" ' + A('introGoal=' + i + ';render()') + '><span class="ob-goal-icon ' + g[3] + '">' + ic(g[0]) + '</span><b>' + g[1] + '</b><small>' + g[2] + '</small><em class="ob-check">' + ic('check') + '</em></button>').join('') + '</div>'
+          + '<div class="ob-card ob-tip"><span class="tipicon">' + ic('spark') + '</span><div><b>为什么先选目标？</b><p>不同目标对应不同的资料推荐与复习间隔，让每一次背诵都更有针对性。</p></div></div>'
+          + '<div class="ob-flow"><span>选目标</span><i></i><span>导入资料</span><i></i><span>主动背诵</span><i></i><span>间隔复习</span></div>';
     } else if (onstep === 1) {
-        b = '<span class="ob-kicker">STEP 02 · 导入资料</span><h1>把资料变成<br>随时可背的练习</h1><p class="lead">拍照、上传文档或直接粘贴文字，三秒生成专属学习资料。</p><div class="ob-card"><div class="introdoc"><span class="chipicon">' + ic(['camera', 'file', 'edit'][introChoice]) + '</span><div><b>' + ['拍照识别', '文档导入', '文本录入'][introChoice] + '</b><small>' + ['照片中的文字自动转为学习资料', 'PDF、Word 统一整理排版', '直接输入或粘贴原文'][introChoice] + '</small></div></div></div><div class="introchoices">' + ['拍照', '文件', '文字'].map((x, i) => '<button class="' + (introChoice === i ? 'active' : '') + '" ' + A('introChoice=' + i + ';render()') + '>' + ic(['camera', 'file', 'edit'][i]) + x + '</button>').join('') + '</div><p class="muted" style="margin-top:12px">点击上方任意方式，预览对应的导入体验。</p>';
+        const previews = [
+            '<div class="ob-view view-cam"><div class="cam-frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><div class="cam-paper"><b>岳阳楼记</b><i></i><i></i><i></i><i></i></div></div><span class="view-badge">已识别 · 3 段文字</span></div>',
+            '<div class="ob-view view-doc"><div class="doc-page"><span class="doc-head">' + ic('file') + ' 学习资料.pdf</span><b>岳阳楼记</b><i></i><i></i><i></i><i></i></div><span class="view-badge">已整理 · 保留原文排版</span></div>',
+            '<div class="ob-view view-text"><div class="text-page"><b>粘贴或输入原文</b><p>不以物喜，不以己悲；居庙堂之高则忧其民，处江湖之远则忧其君。</p></div><span class="view-badge">即时生成 · 可直接编辑</span></div>'
+        ];
+        b = '<div class="ob-stage"><span class="ob-kicker">STEP 02 / 05 · 导入资料</span><h1>把资料变成<br>随时可背的练习</h1><p class="lead">拍照、上传文档或直接粘贴文字，几秒生成专属学习资料。</p></div>'
+          + '<div class="ob-card ob-previewcard">' + previews[introChoice] + '</div>'
+          + '<div class="ob-section-title">选择导入方式<small>点击预览效果</small></div>'
+          + '<div class="introchoices">' + ['拍照', '文件', '文字'].map((x, i) => '<button class="' + (introChoice === i ? 'active' : '') + '" ' + A('introChoice=' + i + ';render()') + '>' + ic(['camera', 'file', 'edit'][i]) + x + '</button>').join('') + '</div>'
+          + '<div class="ob-steps"><div class="on"><span>1</span><b>导入原文</b></div><i></i><div><span>2</span><b>智能分段</b></div><i></i><div><span>3</span><b>生成练习</b></div></div>';
     } else if (onstep === 2) {
-        b = '<span class="ob-kicker">STEP 03 · 主动回忆</span><h1>先想一想，<br>再点开答案</h1><p class="lead">智能挖空帮你把「反复看」变成「主动记」，记得更牢。</p><div class="intro-example"><span class="roundtag">挖空体验 · ' + ['简单', '普通', '困难'][introLevel] + '难度</span><h3>岳阳楼记</h3><div class="paragraph">不以物喜，<br>不以己<button class="blank ' + (introAnswer ? 'revealed' : '') + '" ' + A('introAnswer=!introAnswer;render()') + '>' + (introAnswer ? '悲' : '？') + '</button>。</div><p class="muted" style="margin:10px 0 0">' + (introAnswer ? '答对了！再次点击可重新隐藏。' : '先回忆，再点击灰色空白处查看答案。') + '</p><div class="ob-levels">' + ['简单', '普通', '困难'].map((t, i) => btn(t, 'introLevel=' + i + ';render()', introLevel === i ? 'active' : '')).join('') + '</div></div>';
+        b = '<div class="ob-stage"><span class="ob-kicker">STEP 03 / 05 · 主动回忆</span><h1>先想一想，<br>再点开答案</h1><p class="lead">智能挖空把「反复看」变成「主动记」，记得更牢。</p></div>'
+          + '<div class="intro-example ob-quiz"><div class="quiz-top"><span class="roundtag">挖空体验 · ' + ['简单', '普通', '困难'][introLevel] + '难度</span><span class="quiz-count">第 1 / 3 题</span></div>'
+          + '<h3>岳阳楼记<small>范仲淹</small></h3>'
+          + '<div class="paragraph">不以物喜，<br>不以己<button class="blank ' + (introAnswer ? 'revealed' : '') + '" ' + A('introAnswer=!introAnswer;render()') + '>' + (introAnswer ? '悲' : '？') + '</button>。</div>'
+          + '<p class="quiz-hint ' + (introAnswer ? 'done' : '') + '">' + (introAnswer ? '✓ 回答正确：「不以己悲」，再次点击可重新隐藏' : '先在脑中回忆，再点击灰色空白处核对答案') + '</p></div>'
+          + '<div class="ob-section-title">选择挖空难度<small>点击切换</small></div>'
+          + '<div class="ob-levels">' + ['简单', '普通', '困难'].map((t, i) => btn(t, 'introLevel=' + i + ';introAnswer=false;render()', introLevel === i ? 'active' : '')).join('') + '</div>'
+          + '<div class="ob-card ob-tip"><span class="tipicon">' + ic('spark') + '</span><div><b>主动回忆更有效</b><p>先尝试回忆再核对，比反复通读能形成更持久的记忆。</p></div></div>';
     } else if (onstep === 3) {
-        b = '<span class="ob-kicker">STEP 04 · AI 督背</span><h1>背得准不准，<br>AI 帮你听</h1><p class="lead">一键开始督背，自动标出遗漏与错读，并给出针对性建议。</p><div class="intro-example" style="text-align:center"><button class="ob-mic ' + (introLive ? 'live' : '') + '" ' + A('introLive=!introLive;render()') + '>' + ic(introLive ? 'pause' : 'mic') + '</button><p class="muted" style="margin:0">' + (introLive ? '正在聆听，点击停止并生成报告' : '点击麦克风，体验一次 AI 督背') + '</p>' + (introLive ? '<div class="ob-report"><div><strong>92</strong><small>匹配度</small></div><div><strong>1</strong><small>遗漏片段</small></div><div><strong>0</strong><small>错读片段</small></div></div><p class="muted" style="margin:12px 0 0">建议：重点巩固「不以己悲」一句，再进入间隔复习。</p>' : '') + '</div>';
+        let rec = '';
+        if (introRecState === 0) {
+            rec = '<div class="ob-recource"><span class="roundtag">待背诵原文</span><p>不以物喜，不以己悲。</p><small>逐句比对 · 自动标出遗漏与错读</small></div>'
+                + '<div class="ob-micwrap"><span class="mic-ring r1"></span><span class="mic-ring r2"></span><button class="ob-mic" ' + A('startIntroRec()') + '>' + ic('mic') + '</button></div>'
+                + '<p class="ob-rectip">点击麦克风开始督背，正式评分将在结束后生成</p>';
+        } else if (introRecState === 1) {
+            rec = '<div class="ob-recording"><div class="wave-bars">' + Array.from({ length: 15 }, (_, i) => '<i style="--d:' + (i * 0.07).toFixed(2) + 's"></i>').join('') + '</div>'
+                + '<div class="ob-micwrap"><span class="mic-ring r1 live"></span><span class="mic-ring r2 live"></span><button class="ob-mic live" ' + A('stopIntroRec()') + '>' + ic('pause') + '</button></div>'
+                + '<div class="ob-rectime" id="obRecSec">00:00</div><div class="ob-rectrack"><i id="obRecBar"></i></div>'
+                + '<p class="ob-rectip">正在聆听你的背诵…<br>评分会在结束后正式生成</p>'
+                + '<div class="ob-live-line"><span>实时转写</span><p>不以物喜，不以己…</p><small>正在逐句比对原文</small></div>'
+                + '<button class="ob-stopbtn" ' + A('stopIntroRec()') + '>结束督背并查看评分</button></div>';
+        } else {
+            rec = '<div class="ob-report"><div class="score-main"><strong>92</strong><small>匹配度</small></div><div><strong>1</strong><small>遗漏片段</small></div><div><strong>0</strong><small>错读片段</small></div></div>'
+                + '<div class="ob-compare"><span class="ok">不以物喜，</span><span class="miss">不以己<em>悲</em></span></div>'
+                + '<div class="ob-lines"><div><span class="ok">不以物喜，</span><em>发音准确</em></div><div><span class="miss">不以己悲</span><em>遗漏「悲」</em></div></div>'
+                + '<div class="ob-suggest"><b>学习建议</b><p>重点巩固「不以己悲」一句，随后进入间隔复习，记忆会更扎实。</p></div>'
+                + '<button class="ob-retry" ' + A('resetIntroRec()') + '>再体验一次</button>';
+        }
+        b = '<div class="ob-stage"><span class="ob-kicker">STEP 04 / 05 · AI 督背</span><h1>背得准不准，<br>AI 帮你听</h1><p class="lead">一键开始督背，自动标出遗漏与错读，并给出针对性建议。</p></div>'
+          + '<div class="intro-example ob-recpanel">' + rec + '</div>';
     } else {
-        b = '<span class="ob-kicker">STEP 05 · 坚持复习</span><h1>每天一点，<br>让记忆更长久</h1><p class="lead">按遗忘曲线安排复习，完成学习自动打卡，进步看得见。</p><div class="ob-card"><div class="info"><b>体验每日打卡</b><span class="roundtag">' + introDays + ' / 7 天</span></div><div class="ob-days">' + ['一', '二', '三', '四', '五', '六', '日'].map((x, i) => '<button class="' + (i < introDays ? 'active' : '') + '" ' + A('introDays=' + (i + 1) + ';render()') + '>' + (i < introDays ? ic('check') : x) + '</button>').join('') + '</div><p class="muted" style="margin:10px 0 0">点击日期，体验连续打卡的成就感。</p></div><div class="ob-card"><div class="info"><b>每日复习时长</b><small>稍后可调整</small></div><div class="ob-minutes">' + [10, 20, 30].map(m => btn(m + ' 分钟', 'introMinutes=' + m + ';render()', introMinutes === m ? 'active' : '')).join('') + '</div></div>';
+        b = '<div class="ob-stage"><span class="ob-kicker">STEP 05 / 05 · 坚持复习</span><h1>每天一点，<br>让记忆更长久</h1><p class="lead">按遗忘曲线安排复习，完成学习自动打卡，进步看得见。</p></div>'
+          + '<div class="ob-card ob-calendar"><div class="info"><b>体验每日打卡</b><span class="roundtag">' + introDays + ' / 7 天</span></div>'
+          + '<div class="ob-days">' + ['一', '二', '三', '四', '五', '六', '日'].map((x, i) => '<button class="' + (i < introDays ? 'active' : '') + '" ' + A('introDays=' + (i + 1) + ';render()') + '>' + (i < introDays ? ic('check') : x) + '</button>').join('') + '</div>'
+          + '<p class="ob-daytip">' + (introDays > 1 ? '已连续打卡 ' + introDays + ' 天，保持住这个节奏' : '点击日期，体验连续打卡的成就感') + '</p></div>'
+          + '<div class="ob-card ob-plan"><div class="info"><b>每日复习时长</b><small>稍后可调整</small></div><div class="ob-minutes">' + [10, 20, 30].map(m => btn(m + ' 分钟', 'introMinutes=' + m + ';render()', introMinutes === m ? 'active' : '')).join('') + '</div></div>'
+          + '<div class="ob-card ob-tip"><span class="tipicon">' + ic('chart') + '</span><div><b>按遗忘曲线安排复习</b><div class="ob-curve"><span>第 1 天</span><span>第 3 天</span><span>第 7 天</span><span>第 15 天</span></div><p>在即将遗忘时提醒你回顾，把短期记忆变成长期记忆。</p></div></div>'
+          + '<div class="ob-card ob-summary"><div class="info"><b>你的学习档案已就绪</b><span class="roundtag">可随时调整</span></div><div class="ob-summary-tags"><span>目标 · ' + goals[introGoal][1] + '</span><span>每日 ' + introMinutes + ' 分钟</span><span>本周 ' + introDays + ' 天</span></div></div>';
     }
-    return '<div class="header onboardhead">' + (onstep ? ib('back', 'onstep--;render()', '上一步') : '<div class="intro-back-placeholder"></div>') + '<div class="dots">' + [0, 1, 2, 3, 4].map(i => '<i class="' + (i === onstep ? 'active' : '') + '"></i>').join('') + '</div>' + btn('跳过', 'finishOnboarding()', 'link') + '</div><div class="onboard">' + b + '</div><div class="fixedbar">' + btn(onstep === 4 ? '开启学习' : '下一步', onstep === 4 ? 'finishOnboarding()' : 'onstep++;render()', 'primary', 'right') + '</div>';
+    return '<div class="header onboardhead">' + (onstep ? ib('back', 'onstep--;render()', '上一步') : '<div class="intro-back-placeholder"></div>') + '<div class="dots">' + [0, 1, 2, 3, 4].map(i => '<i class="' + (i === onstep ? 'active' : '') + '"></i>').join('') + '</div>' + btn('跳过', 'finishOnboarding()', 'link') + '</div>'
+         + '<div class="ob-progress"><i style="width:' + ((onstep + 1) * 20) + '%"></i></div>'
+         + '<div class="onboard">' + b + '</div>'
+         + '<div class="fixedbar">' + btn(onstep === 4 ? '开启学习' : '下一步', onstep === 4 ? 'finishOnboarding()' : 'onstep++;render()', 'primary', 'right') + '</div>';
 }
 
 function pickRail(c) {
@@ -902,6 +1169,11 @@ function libraryHtml() {
     return search(libq, 'setLibQ(this.value)', '搜索学科、考试与资料') + hero + rail + section('精选专题') + collections + section('热门背诵榜') + ranks + section('全部学段与考试', allCats ? '收起' : '更多 ›', 'toggleCats()') + '<div class="catgrid">' + (allCats ? cats : cats.slice(0, 8)).map((c, i) => '<button class="' + (libcat === c ? 'selected' : '') + '" ' + A('chooseCat(' + J(c) + ')') + '><span class="chipicon">' + ic(['book', 'library', 'award', 'file'][i % 4]) + '</span>' + e(c) + '</button>').join('') + '</div>' + section(libcat === '全部' ? '全部资料' : libcat + ' · 学习资料', libcat === '全部' ? '' : '清除筛选', "chooseCat('全部')") + '<div id="libSub">' + librarySub() + '</div><div id="libList">' + libraryRows() + '</div><p class="muted" style="text-align:center">更多专题持续上线，欢迎在「帮助与反馈」中告诉我们你想学的内容。</p>';
 }
 
+function stayVip() {
+    closeSheet();
+    updateDebugStatus();
+}
+
 function complianceModal(kind, opt = {}) {
     let t = '',
         body = '',
@@ -913,29 +1185,29 @@ function complianceModal(kind, opt = {}) {
         foot = btn('查看会员方案', 'closeSheet();pay("了解会员权益")', 'primary') + btn('继续免费学习', 'dismissOffer()', 'secondary');
     } else if (kind === 'rating') {
         t = '喜欢这次学习体验吗？';
-        body = '<p>请按真实体验打分，也可以稍后再说。你的反馈会帮助我们做得更好。</p><div class="star-row" role="group" aria-label="选择评分">' + [1, 2, 3, 4, 5].map(n => '<button class="' + (n <= ratingDraft ? 'on' : '') + '" aria-label="' + n + '星" aria-pressed="' + (ratingDraft === n) + '" ' + A('setRatingStar(' + n + ')') + '>★</button>').join('') + '</div><p class="muted" style="text-align:center">' + (ratingDraft ? '已选择 ' + ratingDraft + ' 星 · 可重新选择' : '请选择星级') + '</p>';
+        body = '<div class="rating-hero"><span class="tag">YOUR FEEDBACK</span><h4>给我们打个分吧</h4><p>请按真实体验评价，你的反馈会帮助我们做得更好</p></div>'
+             + '<div class="star-row" role="group" aria-label="选择评分">' + [1, 2, 3, 4, 5].map(n => '<button class="' + (n <= ratingDraft ? 'on' : '') + '" aria-label="' + n + '星" aria-pressed="' + (ratingDraft === n) + '" ' + A('setRatingStar(' + n + ')') + '>★</button>').join('') + '</div>'
+             + '<p class="rating-status">' + (ratingDraft ? '已选择 ' + ratingDraft + ' 星 · 可重新选择' : '点亮星星，告诉我们你的感受') + '</p>'
+             + '<div class="compliance-note">评分完全自愿，也可以下次再说；其他建议可在「帮助与反馈」中告诉我们。</div>';
         foot = btn('提交评分', 'submitRating()', ratingDraft ? 'primary' : 'outline').replace('<button', '<button ' + (ratingDraft ? '' : 'disabled ')) + btn('下次再说', 'dismissRating()', 'secondary');
     } else if (kind === 'retention') {
-        if (retentionStage === 0) {
-            t = '解锁完整学习体验';
-            body = '<div class="retain-hero"><span class="tag">AI背书神器 VIP</span><h4>别让学习停在这里</h4><p>完整资料库、AI督背与智能出题，助你稳稳记住每一个知识点</p></div><div class="retain-perks">' + [
-                ['library', '全部学段与考试资料，随时畅学'],
-                ['mic', 'AI 智能督背，逐句发现遗漏'],
-                ['cards', '智能闪卡与全套 AI 练习题'],
-                ['chart', '深度学习报告与薄弱点分析']
-            ].map(p => '<div class="retain-perk">' + ic(p[0]) + '<span>' + p[1] + '</span></div>').join('') + '</div><div class="retain-compare"><div>免费体验<small><strong>部分资料 · 有限次数</strong></small></div><div class="vip">VIP 会员<small><strong>全部资料 · 畅学不限</strong></small></div></div><div class="retain-offer"><div><b>年度会员 ¥188</b><br><small>参考价 ¥398 · 一次开通，到期不续费</small></div><span class="roundtag">按需选择</span></div>';
-            foot = btn('查看会员方案', 'closeSheet();pay("了解会员权益")', 'primary') + btn('继续免费学习', 'leaveRetention()', 'secondary');
-            closeAction = 'leaveRetention()';
-        } else {
-            t = '先领一份学习礼遇？';
-            body = '<div class="retain-hero"><span class="tag">FOR YOU</span><h4>送您 3 天会员体验</h4><p>免费体验完整资料库与 AI 督背，满意再决定</p></div><div class="compliance-note">体验权益到期后自动恢复免费版，不会产生任何费用。</div>';
-            foot = btn('领取 3 天体验', 'claimTrial()', 'primary') + btn('仍要继续免费学习', 'leaveRetention()', 'secondary');
-            closeAction = 'leaveRetention()';
-        }
+        t = '解锁完整学习体验';
+        body = '<div class="retain-hero"><span class="tag">AI背书神器 VIP</span><h4>让每一次背诵<br>都有扎实回报</h4><p>完整资料库、AI 督背与智能出题，陪你稳稳记住每一个知识点</p><span class="retain-seal">' + ic('award') + '</span></div>'
+             + '<div class="retain-perks">' + [
+                 ['library', '完整资料库', '全学段与考试资料随时畅学'],
+                 ['mic', 'AI 智能督背', '逐句发现遗漏与错读'],
+                 ['cards', '智能闪卡与出题', '按记忆规律自动安排'],
+                 ['chart', '学习报告', '薄弱点与进步一目了然']
+             ].map(p => '<div class="retain-perk"><span class="perkicon">' + ic(p[0]) + '</span><span><b>' + p[1] + '</b><small>' + p[2] + '</small></span></div>').join('') + '</div>'
+             + '<div class="retain-compare"><div>免费体验<small><strong>部分资料 · 有限次数</strong></small></div><div class="vip">VIP 会员<small><strong>全部资料 · 畅学不限</strong></small></div></div>'
+             + '<div class="retain-offer"><div><b>年度会员 ¥188</b><br><small>季度 ¥88 · 月度 ¥38 · 一次性购买，到期不续费</small></div><span class="roundtag">按需选择</span></div>'
+             + '<div class="compliance-note">不含自动续费；关闭后仍可继续使用免费学习功能。</div>';
+        foot = btn('查看会员方案', 'stayVip()', 'primary') + btn('继续免费学习', 'leaveRetention()', 'secondary');
+        closeAction = 'leaveRetention()';
     } else if (kind === 'quota') {
         t = '今日体验次数已用完';
         body = '<div class="card"><div class="info"><b>明日 0 点自动刷新</b><strong>今日剩余 0 次</strong></div><p class="muted">免费版每日可体验挖空、督背、闪卡、朗读与出题；已保存的学习记录与打卡随时可查。</p></div>';
-        foot = btn('了解会员', 'closeSheet();pay("了解会员权益")', 'primary') + btn('暂不开通', 'closeSheet();retentionStage=0;complianceModal("retention")', 'secondary');
+        foot = btn('了解会员', 'closeSheet();pay("了解会员权益")', 'primary') + btn('暂不开通', 'closeSheet();complianceModal("retention")', 'secondary');
     } else if (kind === 'paySuccess') {
         t = '开通成功';
         body = '<div class="retain-hero"><span class="tag">WELCOME VIP</span><h4>会员权益已生效</h4><p>完整资料库、AI 督背与智能出题已全部解锁</p></div><p class="muted">一次性购买，到期不续费，不含自动续费；可在「会员权益」页查看有效期。</p>';
@@ -972,33 +1244,21 @@ function complianceModal(kind, opt = {}) {
     }
 }
 
-function claimTrial() {
-    S.vipUntil = Date.now() + 3 * 86400000;
-    S.retentionDismiss = day();
-    save();
-    retentionStage = 0;
-    closeSheet();
-    updateDebugStatus();
-    toast('3 天会员体验已领取，权益已生效');
-    setTimeout(() => complianceModal('paySuccess'), 260);
-}
-
 function leaveRetention() {
-    if (retentionStage === 0) {
-        retentionStage = 1;
-        closeSheet();
-        setTimeout(() => complianceModal('retention'), 200);
-        return;
-    }
-    retentionStage = 0;
+    onboardVipPending = false;
     S.retentionDismiss = day();
+    const invite = !S.rating && S.ratingDismiss !== day() && !S.ratingInvites.includes(day());
+    if (invite) S.ratingInvites.push(day());
     save();
     closeSheet();
     updateDebugStatus();
     _origCloseVip();
-    setTimeout(() => {
-        if (!document.querySelector('#app .panel')) complianceModal('rating');
-    }, 260);
+    if (invite) setTimeout(() => {
+        if (!document.querySelector('#app .panel') && !S.rating) {
+            ratingDraft = 0;
+            complianceModal('rating');
+        }
+    }, 240);
 }
 
 render();
