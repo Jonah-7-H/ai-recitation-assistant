@@ -729,6 +729,50 @@ body{background:#e4e8e1}
 .blank-options{display:grid;gap:7px;margin:12px 0}
 .blank-option{display:grid;grid-template-columns:1fr auto;gap:3px 10px;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .blank-option b{font-size:12px}.blank-option small{grid-column:1}.blank-option i{grid-column:2;grid-row:1/3;align-self:center;color:var(--green);font-style:normal;font-size:18px}
+
+/* V4.4 阅读式文档工作台 */
+:root{--ink:#20241f;--soft:#81877f;--green:#2f6654;--light:#edf1eb;--line:#e5e7e1;--bg:#fbfaf7;--shadow:0 8px 24px rgba(25,35,27,.08)}
+button{transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease}
+button:active{transform:scale(.975)}
+button:focus-visible{outline:2px solid #5c8b76;outline-offset:3px}
+#app:has(.reader-workbench){background:#fbfaf7}
+#app:has(.reader-workbench) .main{padding-bottom:12px}
+.reader-workbench{padding:7px 23px 28px;min-height:100%;color:#272a26}
+.reader-workbench .reader-summary{padding:13px 0 21px;border-bottom:1px solid #e9e9e3}
+.reader-workbench .reader-tags{display:flex;align-items:center;gap:9px;font-size:12px}
+.reader-workbench .reader-summary h1{font-size:26px;line-height:1.28;letter-spacing:-.65px;margin:16px 0 11px;color:#20231f}
+.reader-workbench .reader-prog{display:flex;align-items:center;gap:8px;font-size:12px;color:#8b9089}
+.reader-workbench .reader-prog .progress{height:4px;flex:1;background:#e7e9e4}
+.reader-workbench .reader-prog strong{color:#356b57;font-size:13px}
+.reader-workbench .reader-intro{margin:21px 0 18px;display:flex;align-items:center;justify-content:space-between;color:#7f857f;font-size:13px}
+.reader-workbench .reader-intro button{display:flex;align-items:center;gap:5px;color:#557967;padding:7px 0}
+.reader-workbench .reader-paper{position:relative;border:0;border-radius:0;background:transparent;padding:0;min-height:44vh;box-shadow:none}
+.reader-workbench .reader-body{font-size:21px;line-height:1.95;letter-spacing:.1px;color:#343833}
+.reader-workbench .reader-p{margin:0 0 23px;text-align:justify;scroll-margin-top:16px}
+.reader-workbench .reader-p::before{display:none}
+.reader-workbench .reader-blank{display:inline-block;min-width:2.4em;padding:0 .16em;border-bottom:1.5px solid #a6aaa3;border-radius:3px;background:#f0f1ed;color:transparent;vertical-align:baseline;cursor:pointer;user-select:none;transition:background .15s,color .15s}
+.reader-workbench .reader-blank.on{background:#eef1eb;color:#303630;border-bottom-color:#77867b}
+.reader-workbench .reader-lock{margin:10px 0 18px}
+.reader-workbench .reader-guide{display:flex;gap:8px;align-items:center;color:#8b9089;font-size:12px;padding:8px 0 16px}
+.reader-workbench .reader-guide svg{width:15px;height:15px;color:#668272}
+.doc-tool-dock{position:sticky;bottom:0;z-index:18;margin:10px -2px 0;padding:10px 7px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:rgba(251,250,247,.96);border-top:1px solid #e7e8e1;backdrop-filter:blur(14px)}
+.doc-tool-dock button{min-width:0;min-height:54px;padding:6px 2px 4px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#737a72;font-size:11px;white-space:nowrap}
+.doc-tool-dock button .dock-ico{height:21px;width:21px;display:grid;place-items:center}
+.doc-tool-dock button svg{width:20px;height:20px}
+.doc-tool-dock button.active{color:#2d6652;background:#edf1eb;font-weight:700}
+.doc-tool-dock button.primary-tool{color:#fff;background:#2f6654}
+.doc-tool-dock button.primary-tool.active{color:#fff;background:#244e40}
+.doc-tool-dock button:focus-visible{outline-offset:-2px}
+.reader-selection-pop{position:absolute;z-index:60;display:flex;align-items:center;gap:2px;padding:4px;background:#252925;color:#fff;border-radius:13px;box-shadow:0 7px 22px #1f2a2140;white-space:nowrap}
+.reader-selection-pop:after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#252925;transform:translateX(-50%) rotate(45deg)}
+.reader-selection-pop button{position:relative;z-index:1;padding:9px 12px;border-radius:9px;color:#fff;font-size:13px}
+.reader-selection-pop .sp-main{background:#fff;color:#294d3f;font-weight:700}
+.reader-selection-pop button+button{opacity:.85}
+.reader-workbench .reader-bar{margin:0;padding:12px 0;border:0;color:#777e77;background:transparent}
+.reader-workbench .reader-clear{padding:11px 0;border-top:1px solid #e8e9e3}
+.reader-workbench.doodling .reader-body{user-select:none}.reader-more-grid{display:grid;grid-template-columns:1fr;gap:8px;padding:4px 0 12px}
+@media(max-width:380px){.reader-workbench{padding-left:18px;padding-right:18px}.reader-workbench .reader-body{font-size:19px}.doc-tool-dock button{font-size:10px}}
+
 </style></head><body><div class="shell"><aside class="debugpanel" aria-label="原型调试中心"><div class="brand"><span class="mark">✧</span><div>AI背书神器<br><span class="small">V4.2 · 原型调试中心</span></div></div><p class="devnote">产品评审专用 · 所有学习、导入、录音与购买均为本地模拟，不产生真实扣款、不录制麦克风、不上传资料。</p>
 <div><button class="dev-main" data-debug="fresh">重新体验新用户流程</button><div class="devgrid"><button data-debug="replay">仅重播引导</button><button data-debug="offerReset">重置新人活动</button><button data-debug="offerExpired">隐藏新人活动</button><button data-debug="offerUsed">模拟已结束活动</button><button data-debug="ratingReset">重置评分</button></div></div>
 <div><h3>弹窗测试</h3><div class="devgrid"><button data-debug="offer">预览新人活动</button><button data-debug="rating">预览应用评分</button><button data-debug="ratingReady">模拟评分触发条件</button><button data-debug="retention">预览会员挽留</button><button data-debug="quota">预览额度不足</button><button data-debug="paySuccess">预览购买成功</button><button data-debug="permission">预览权限说明</button><button data-debug="calendar">预览日历提醒</button><button data-debug="membershipTerms">预览会员与续费说明</button></div></div>
@@ -2210,4 +2254,111 @@ function startRecordBack() {
 }
 
 render();
+
+/* V4.4: 文档默认阅读态，同页切换工具 */
+const __v44Go = go;
+go = function(r,c={}) {
+  if (r === 'detail') {
+    rsClozeEditOn = false; rsManualOn = false; rsDoodleOn = false;
+    rsHidden = true; rsEditHistory = []; rsEditFuture = [];
+  }
+  if (r === 'vip') rsVipVisit = (rsVipVisit||0)+1, rsVipRetShown = false;
+  return __v44Go(r,c);
+};
+const __v44SwitchTab = switchTab;
+switchTab = function(r) {
+  if (r === 'vip') rsVipVisit = (rsVipVisit||0)+1, rsVipRetShown = false;
+  return __v44SwitchTab(r);
+};
+let rsVipVisit = 0, rsVipRetShown = false;
+readerHtml = function(d) {
+  const p=progress(d), ps=parts(d), isLocked=locked(d);
+  const body=ps.map((x,i)=>readerPara(d,x,i,isLocked)).join('');
+  return '<div class="reader reader-workbench'+(rsDoodleOn?' doodling':'')+(rsManualOn?' blanking':'')+'">'
+    +'<div class="reader-summary"><div class="reader-tags"><span class="roundtag">'+e(d.cat)+'</span><span class="muted">'+(d.official?'官方资料':'我的资料')+' · '+ps.length+' 段</span>'+(ctx.review?'<span class="roundtag gold">待复习</span>':'')+'</div>'
+    +'<h1>'+e(d.title)+'</h1><div class="reader-prog"><div class="progress"><i style="width:'+p+'%"></i></div><strong>'+p+'%</strong><span>掌握</span></div></div>'
+    +(isLocked?'<div class="notice reader-lock">'+ic('lock')+' 当前为内容预览，开通 VIP 后可继续阅读与学习。</div>':'')
+    +'<div class="reader-intro"><span>'+(rsManualOn?'选中一段文字，设为挖空':'原文 · '+ps.length+' 个学习段落')+'</span><button '+A('catalogModal()')+'>'+ic('book')+' 目录</button></div>'
+    +'<div class="reader-paper" id="readerPaper"><div class="reader-body" id="readerBody">'+body+'</div><canvas class="doodle-canvas" id="doodleCanvas"></canvas></div>'
+    +'<div class="reader-guide">'+ic('help')+' '+(rsManualOn?'拖选原文中的关键词，再点“挖空选中”':'点底部工具即可在原文中直接学习，挖空答案可随点随看')+'</div>'
+    +(S.quizzes.some(q=>q.doc===d.id)?'<div class="reader-saved-practice">'+section('练习记录')+S.quizzes.filter(q=>q.doc===d.id).map(q=>listitem('quiz',q.questions.length+'题练习',q.finished?'已完成 · 可查看':'未完成 · 继续答题','openSavedQuiz('+J(q.id)+')')).join('')+'</div>':'')
+    +'</div>';
+};
+readerTools = function(d) {
+  const items=[['blank','选词挖空','manual'],['spark','AI挖空','aiblank'],['mic','AI督背','coach'],['cards','闪卡','flash'],['speaker','朗读','audio'],['more','更多','more']];
+  return '<div class="doc-tool-dock" role="toolbar" aria-label="文档学习工具">'
+    +items.map(x=>'<button class="'+((x[2]==='manual'&&rsManualOn)||(x[2]==='audio'&&rsAudioOpen)?'active ':'')+(x[2]==='manual'?'primary-tool':'')+'" aria-label="'+x[1]+'" '+A("readerTool('"+x[2]+"')")+'><span class="dock-ico">'+ic(x[0])+'</span><span>'+x[1]+'</span></button>').join('')
+    +'</div>';
+};
+readerTool = function(k) {
+  const d=doc();
+  if(k==='more'){
+    modal('更多学习工具','<div class="reader-more-grid">'
+      +studytool('edit','涂鸦标记',rsDoodleOn?'已开启 · 再点关闭':'在原文上轻量标注',"readerTool('doodle')")
+      +studytool('help','规则挖空','按概念、数字或结论快速标记',"ruleBlankModal()")
+      +studytool('folder','挖空模板','轻量、关键词、高强度',"templateBlankModal()")
+      +studytool('quiz','AI自动出题','基于当前资料进行检测',"readerTool('quiz')")
+      +studytool('paste','学习笔记','记录自己的理解',"readerTool('notes')")
+      +studytool('eye',rsHidden?'显示全部答案':'隐藏全部答案',"readerTool('show')")
+      +'</div>');
+    return;
+  }
+  if(k==='doodle')return toggleDoodle();
+  if(k==='manual') {
+    if(locked(d))return pay('开通 VIP 解锁挖空学习',()=>readerTool('manual'));
+    rsManualOn=!rsManualOn;rsDoodleOn=false;resetSel();window.getSelection()?.removeAllRanges();repaint();return;
+  }
+  if(k==='show')return toggleAllBlanks();
+  if(locked(d))return pay('开通 VIP 解锁完整学习工具',()=>readerTool(k));
+  if(k==='aiblank')return aiBlankConfig();
+  if(k==='coach')return startCoach();
+  if(k==='flash')return startFlash();
+  if(k==='audio')return openReaderAudio();
+  if(k==='quiz')return startQuiz();
+  if(k==='notes')return go('notes',{id:d.id});
+};
+handleSelection = function() {
+  if(route!=='detail'||(!rsManualOn&&!rsAudioRange)||rsDoodleOn)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount){if(rsManualOn)resetSel();return;}
+  const r=sel.getRangeAt(0), node=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+  const pEl=node?.closest?.('.reader-p'), body=document.querySelector('#readerBody');
+  if(!pEl||!body||!body.contains(pEl))return;
+  const text=r.toString();if(!text.trim())return;
+  if(rsAudioRange){rsAudioText=text;rsAudioLabel='已选 '+text.length+' 字';rsAudioPos=0;rsAudioRange=false;sel.removeAllRanges();refreshAudio();toast('已设置朗读区域');return;}
+  const pre=document.createRange();pre.selectNodeContents(pEl);pre.setEnd(r.startContainer,r.startOffset);
+  rsPending={p:Number(pEl.id.replace('rp-','')),s:pre.toString().length,e:pre.toString().length+text.length};
+  const rect=r.getBoundingClientRect(), appRect=document.querySelector('#app').getBoundingClientRect();
+  document.querySelector('.reader-selection-pop')?.remove();
+  const el=document.createElement('div');el.className='reader-selection-pop';
+  el.innerHTML='<button class="sp-main" '+A('applyManualBlank()')+'>挖空选中</button><button '+A('hideSelPop()')+'>取消</button>';
+  el.style.left=Math.max(12,Math.min(appRect.width-150,rect.left+rect.width/2-appRect.left-70))+'px';
+  el.style.top=Math.max(48,Math.min(appRect.height-130,rect.top-appRect.top-48))+'px';
+  document.querySelector('#app').append(el);rsSelPop=el;
+};
+hideSelPop = function(){document.querySelector('.reader-selection-pop')?.remove();document.querySelector('.sel-pop')?.remove();rsSelPop=null;rsPending=null;};
+resetSel = function(){hideSelPop();rsPending=null;};
+const __v44ExitVipBase = __origCloseVip;
+function closeVip() {
+  if (route !== 'vip') return __v44ExitVipBase();
+  if (!rsVipRetShown) {
+    rsVipRetShown = true;
+    onboardVipPending = false;
+    complianceModal('retention');
+    return;
+  }
+  __v44ExitVipBase();
+}
+function exitVip() {
+  rsVipRetShown = true;
+  S.retentionDismiss = day(); save(); closeSheet();
+  const invite=!S.rating&&S.ratingDismiss!==day()&&!S.ratingInvites.includes(day());
+  if(onboardVipPending){onboardVipPending=false;if(invite)S.ratingInvites.push(day());save();}
+  __v44ExitVipBase();
+  if(invite)laterModal(()=>{if(!document.querySelector('#app .panel')&&!S.rating){ratingDraft=0;complianceModal('rating')}},240);
+}
+render();
+function stayVip() { rsVipRetShown=true;S.retentionDismiss=day();save();closeSheet();updateDebugStatus(); }
+function dismissRetention() { exitVip(); }
+
 </script></body></html>
