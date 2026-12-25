@@ -611,7 +611,40 @@ body{background:#e4e8e1}
 .bp-foot span{white-space:nowrap;flex:none}
 .bp-foot button{flex:none;padding:8px 12px;font-size:11.5px}
 
-</style></head><body><div class="shell"><aside class="debugpanel" aria-label="原型调试中心"><div class="brand"><span class="mark">✧</span><div>AI背书神器<br><span class="small">V4.0 · 原型调试中心</span></div></div><p class="devnote">产品评审专用 · 所有学习、导入、录音与购买均为本地模拟，不产生真实扣款、不录制麦克风、不上传资料。</p>
+/* ===== V4.1 全文阅读页 + 底部横向工具栏 ===== */
+.fixedbar:has(.readerbar){padding:0;gap:0;display:block;background:#fff;border-top:1px solid var(--line)}
+.reader{padding:12px 0 6px;animation:hmRise .35s ease both}
+.reader-summary{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--shadow)}
+.reader-tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.reader-tags .roundtag.gold{background:var(--gold-soft);color:var(--gold)}
+.reader-tags .muted{font-size:10.5px}
+.reader-summary h1{font-size:22px;font-weight:850;line-height:1.32;margin:10px 0 12px;color:#1f3a2f;font-family:"Songti SC","Noto Serif CJK SC",serif}
+.reader-prog{display:flex;align-items:center;gap:9px}
+.reader-prog .progress{flex:1;height:5px}
+.reader-prog strong{font-size:14px;color:var(--green);font-weight:850}
+.reader-prog span{font-size:10px;color:var(--soft)}
+.reader-lock{display:flex;align-items:center;gap:7px;margin-top:10px}
+.reader-lock .icon{width:15px;height:15px;flex:none}
+.reader-bar{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px;font-size:12px;font-weight:800;color:var(--green)}
+.reader-bar button{display:flex;align-items:center;gap:5px;background:var(--green-soft);color:var(--green);border-radius:16px;padding:6px 10px;font-size:11px;font-weight:800}
+.reader-bar button .icon{width:13px;height:13px}
+.reader-body{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow)}
+.reader-p{font-size:15.5px;line-height:1.95;letter-spacing:.2px;color:#2a4036;margin:0 0 18px;white-space:pre-wrap;scroll-margin-top:12px}
+.reader-p:last-child{margin-bottom:4px}
+.rp-no{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 4px;margin-right:8px;border-radius:5px;background:var(--green-soft);color:var(--green);font-size:9.5px;font-weight:800;vertical-align:2px;font-family:ui-monospace,monospace}
+.readerbar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px 8px max(10px,env(safe-area-inset-bottom,0px));background:#fff;position:relative}
+.readerbar::-webkit-scrollbar{display:none}
+.readerbar:after{content:"";position:absolute;right:0;top:0;bottom:0;width:20px;background:linear-gradient(90deg,transparent,#fff);pointer-events:none}
+.rt-item{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px 2px;border-radius:12px;color:#3d5a4c;font-size:10.5px;font-weight:750;white-space:nowrap;transition:background .15s}
+.rt-item:hover{background:#f4f7f2}
+.rt-item .rt-ico{width:34px;height:34px;border-radius:11px;background:var(--green-soft);color:var(--green);display:grid;place-items:center}
+.rt-item .rt-ico .icon{width:18px;height:18px}
+.catlist{display:flex;flex-direction:column;gap:3px;margin-top:10px}
+.catlist button{display:flex;align-items:center;gap:9px;padding:9px 8px;border-radius:10px;text-align:left;font-size:12.5px;color:#2a4438}
+.catlist button b{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notes-page .notice{margin-top:12px}
+
+</style></head><body><div class="shell"><aside class="debugpanel" aria-label="原型调试中心"><div class="brand"><span class="mark">✧</span><div>AI背书神器<br><span class="small">V4.1 · 原型调试中心</span></div></div><p class="devnote">产品评审专用 · 所有学习、导入、录音与购买均为本地模拟，不产生真实扣款、不录制麦克风、不上传资料。</p>
 <div><button class="dev-main" data-debug="fresh">重新体验新用户流程</button><div class="devgrid"><button data-debug="replay">仅重播引导</button><button data-debug="offerReset">重置新人活动</button><button data-debug="offerExpired">隐藏新人活动</button><button data-debug="offerUsed">模拟已结束活动</button><button data-debug="ratingReset">重置评分</button></div></div>
 <div><h3>弹窗测试</h3><div class="devgrid"><button data-debug="offer">预览新人活动</button><button data-debug="rating">预览应用评分</button><button data-debug="ratingReady">模拟评分触发条件</button><button data-debug="retention">预览会员挽留</button><button data-debug="quota">预览额度不足</button><button data-debug="paySuccess">预览购买成功</button><button data-debug="permission">预览权限说明</button><button data-debug="calendar">预览日历提醒</button><button data-debug="membershipTerms">预览会员与续费说明</button></div></div>
 <div><h3>页面与状态</h3><label class="devnote" for="route" style="margin:0 0 7px">页面跳转</label><select id="route" aria-label="页面跳转"></select><div class="devgrid states" style="margin-top:8px"><button data-debug="loading">AI 处理中</button><button data-debug="ocrfail">资料识别失败</button><button data-debug="aifail">AI 生成失败</button><button data-debug="empty">空学习记录</button><button data-debug="delete">删除确认</button></div><details class="devdetails"><summary>身份、次数与演示数据</summary><div id="debugStatus" class="devstatus"></div><div class="devgrid"><button data-debug="free">切换免费用户</button><button data-debug="vip">切换会员用户</button><button data-debug="exhaust">耗尽今日次数</button><button data-debug="resetQuota">恢复今日次数</button><button data-debug="vipExpired">模拟会员到期</button></div><button class="devbutton" data-debug="reset">重置全部演示数据</button></details></div>
@@ -675,13 +708,14 @@ case 'home':{
 h=header('AI背书神器',ib('search',"go('search')",'搜索')+btn(vip()?'VIP会员':'开通 VIP',"pay('会员权益')",'viptag','award'),true);
 b=homeHtml();n=true;break}
 case 'library':b=libraryHtml();n=true;break;
-case 'tools':b=toolsHtml();n=true;break;
+case 'tools':h=header('工具与发现');b=toolsHtml();n=true;break;
 case 'review':{h=header('科学复习',ib('calendar',"go('checkin')",'打卡日历'),true);let due=S.docs.filter(x=>!locked(x)&&(!x.due||x.due<=Date.now())).length, done=S.sessions.filter(x=>x.date===day()&&x.kind==='复习').length,total=due+done;
 b='<div class="reviewtop"><div class="left"><span class="roundtag">今日复习</span><h2>'+due+' 项待巩固</h2><p>已完成 '+done+' 项 · 定时复习让记忆更牢固</p></div><div class="ring" style="--ring:'+(total?Math.round(done/total*100):100)+'%"><div><strong>'+done+'/'+total+'</strong><small>复习进度</small></div></div></div>'+section('待复习资料')+reviewRows()+section('专项训练')+'<div class="grid">'+tile('file','练习测试','练习与知识检测',"go('quizPick')")+tile('quiz','错题本',S.wrong.length+' 道待巩固题目',"go('wrong')")+tile('review','薄弱知识点','强化尚未掌握的内容',"go('weak')")+tile('cards','智能闪卡','主动回忆 · 记忆标记',"go('flashPick')")+'</div>'+section('记忆曲线')+'<div class="reviewcurve"><h3>间隔复习示意</h3><p class="muted">学习后适时复习，逐步延长记忆保持时间。</p>'+curve()+'</div>';n=true;break}
 case 'profile':h=header('我的',ib('settings',"go('settings')",'设置'),true);
 b='<div class="profile"><div class="avatar">'+e(S.name.slice(0,1))+'</div><div style="flex:1"><b style="font-size:22px">'+e(S.name)+'</b><div class="muted">'+(vip()?'VIP 有效期至 '+new Date(S.vipUntil).toLocaleDateString():'普通用户 · 开启学习之旅')+'</div></div>'+ib('edit',"go('settings')",'编辑昵称')+'</div><div class="premium"><span class="small"> AI背书 VIP </span><h2>'+(vip()?'会员权益已开启':'让学习更进一步')+'</h2><p>完整资料库 · AI督背 · 智能出题与闪卡</p>'+btn(vip()?'续费会员':'开通 VIP 会员',"pay('会员权益')",'')+'</div>'+section('我的学习数据','详细报告 ›',"go('stats')")+statbar()+'<div class="profilegroup">'+listitem('calendar','学习打卡','连续学习与成就',"go('checkin')")+listitem('star','我的收藏','资料与闪卡收藏',"go('favorites')")+listitem('clock','学习记录','历史学习活动',"go('history')")+listitem('quiz','错题本',S.wrong.length+' 道已记录错题',"go('wrong')")+'</div>'+section('更多设置')+'<div class="profilegroup">'+listitem('spark','工具与发现','AI问问、学习报告与更多工具',"go('tools')")+listitem('settings','设置与偏好','昵称、提醒与数据管理',"go('settings')")+listitem('help','帮助与反馈','使用说明及反馈',"go('help')")+listitem('shield','会员与续费说明','一次性套餐 · 到期不续费','complianceModal("membershipTerms")')+listitem('shield','隐私政策与用户协议','','go("policy")')+'</div>';n=true;break;
 case 'personalDocs':case 'search':case 'favorites':h=header(route==='favorites'?'我的收藏':route==='search'?'搜索资料':'我的资料',ib('plus','importSheet()','导入'));b=search(query,'setQuery(this.value)')+'<div id="docs">'+personalRows()+'</div>';break;
-case 'detail':{h=header('资料详情',ib('star','toggleFav()','收藏')+ib('more','docMenu('+J(d.id)+')','更多'));b=detailHtml(d);break}
+case 'detail':{h=header('资料详情',ib('star','toggleFav()','收藏')+ib('more','docMenu('+J(d.id)+')','更多'));b=readerHtml(d);f=readerTools(d);break}
+case 'notes':h=header('学习笔记',ib('more','docMenu('+J(d.id)+')','更多'));b=notesHtml(d);f=btn('保存笔记','saveNotes()','primary','check');break;
 case 'import':case 'edit':h=header(route==='edit'?'编辑资料':'资料预览');b='<div class="notice">'+e(ctx.source||'手动输入')+' · '+(ctx.sim?'已提取文字内容，请核对并编辑':'原文可编辑，保存后进入个人资料库')+'</div><label class="field">资料名称<input id="docTitle" value="'+e(ctx.title||d?.title||'')+'" placeholder="如：中国古代文学"></label><label class="field">分类<input id="docCat" value="'+e(ctx.cat||d?.cat||'未分类')+'"></label><label class="field">原始内容<textarea id="docText" placeholder="输入或粘贴学习资料">'+e(ctx.text??d?.text??'')+'</textarea></label>'+btn('AI智能分段 · '+quotaTxt('segment'),'segmentDraft()','secondary','spark')+'<p class="muted">智能分段仅调整段落，不改写原文；支持拍照、PDF、Word 多种导入方式。</p>';f=btn('保存资料','saveDraft()');break;
 case 'learn':{h=header('挖空背诵',ib('more','learnMenu()','背诵设置'));let ps=parts(d),p=ps[Math.min(learn.part,ps.length-1)]||d.text;b='<div class="modebar">'+btn('AI挖空','makeBlanks()',learn.mode==='ai'?'active':'')+btn('手动挖空','manualMode()',learn.mode==='manual'?'active':'')+'<span class="muted">第 '+(learn.part+1)+' / '+ps.length+' 段</span></div><div class="learnmeta"><div class="progress"><i style="width:'+((learn.part+1)/ps.length*100)+'%"></i></div><small>'+Math.round((learn.part+1)/ps.length*100)+'%</small></div>'+seg(['简单','普通','困难','全文'],learn.level,'setLevel')+'<div class="reading"><div class="info"><span class="roundtag">原文背诵</span><span class="muted">第 '+(learn.part+1)+' 段</span></div><h1 style="margin-top:16px">'+e(d.title)+'</h1><div class="paragraph">'+renderBlank(p,d)+'</div></div>'+(learn.editing?'':'<div class="learn-actions">'+btn('显示／隐藏答案','toggleAnswer()','secondary','eye')+btn('手动选词','manualMode()','outline','edit')+'</div>')+'<div class="learn-actions">'+btn('上一段','movePart(-1)','outline','back').replace('<button','<button '+(learn.part===0?'disabled':''))+btn('下一段','movePart(1)','outline','right').replace('<button','<button '+(learn.part>=ps.length-1?'disabled':''))+'</div><p class="muted">'+(learn.editing?'选中需要挖空的词句，然后点击完成选词。':'点击浅灰挖空查看答案，再次点击隐藏。')+'</p>';f=learn.editing?btn('完成选词，开始背诵','finishManual()','primary','check'):btn('待巩固','finishLearn(.4)','secondary')+btn('已掌握','finishLearn(1)','primary','check');break}
 case 'coach':h=header(ctx.tool==='record'?'录音背书':'AI智能督背');b='<div class="info"><span class="roundtag">'+quotaTxt('coach')+'</span><span class="muted">AI 逐句纠错</span></div>'+seg(['原文背诵','理解背诵'],ctx.mode||0,'coachMode')+'<label class="field">选择背诵段落<select onchange="coachPart(Number(this.value))">'+parts(d).map((p,i)=>'<option value="'+i+'" '+((ctx.part||0)===i?'selected':'')+'>第 '+(i+1)+' 段 · '+e(p.slice(0,14))+'…</option>').join('')+'</select></label><div style="text-align:center"><h1 class="heading">'+e(d.title)+'</h1><p class="muted">先回忆原文，准备好后开始背诵。</p><button class="record '+(recording?'live':'')+'" '+A('toggleRecord()')+'>'+ic(recording?'pause':'mic')+'</button><div class="big" id="timer">'+(recording?'00:00':'00:00')+'</div><div class="wave '+(recording?'live':'')+'">'+Array.from({length:27},(_,i)=>'<i style="height:'+(7+(i*19%35))+'px;animation-delay:'+i*.035+'s"></i>').join('')+'</div><p class="muted">'+(recording?'正在聆听，请开始背诵':'点击麦克风开始录音')+'</p></div><div class="card"><b>背诵转写</b><p class="muted">可核对或补充转写内容，AI 将逐句比对原文并生成报告。</p><label class="field"><textarea id="recText" style="min-height:110px" placeholder="查看或校对语音转写（可选）">'+e(ctx.transcript||'')+'</textarea></label></div>';f=btn('结束并查看报告','coachResult()');break;
@@ -714,7 +748,7 @@ function chooseSubject(s){libsubject=s;repaint()}
 function libraryRows(){let ds=catalog.filter(x=>(libcat==='全部'||x.cat===libcat)&&(libsubject==='全部'||x.subject===libsubject)&&(x.title+x.cat+x.subject).toLowerCase().includes(libq.toLowerCase()));return ds.length?'<div class="cataloggrid">'+ds.map(d=>'<button class="catalogcard" '+A('openDoc('+J(d.id)+')')+'><div class="catalogart '+d.color+'">'+cover(d)+(locked(d)?'<span class="mini">'+ic('lock')+' VIP</span>':'')+'</div><b>'+e(d.title)+'</b><small>'+e(d.cat)+' · '+e(d.subject)+'</small></button>').join('')+'</div>':'<div class="empty">没有找到匹配的学习资料</div>'}
 function setLibQ(v){libq=v;document.querySelector('#libList').innerHTML=libraryRows()}
 function reviewRows(){let due=S.docs.filter(x=>!locked(x)&&(!x.due||x.due<=Date.now()));return due.length?due.map(x=>'<button class="reviewtask" '+A('reviewDoc('+J(x.id)+')')+'><span class="chipicon">'+ic('book')+'</span><span class="text"><b>'+e(x.title)+'</b><small>待复习 · 掌握度 '+progress(x)+'%</small></span><em>去复习</em></button>').join(''):'<div class="empty">'+ic('check')+'<p>今日复习任务已完成</p></div>'}
-function reviewDoc(id){go('detail',{id,review:true});startLearn()}
+function reviewDoc(id){go('detail',{id,review:true})}
 function curve(){return '<svg class="curve" viewBox="0 0 330 105" aria-label="间隔复习曲线示意"><path d="M15 10H315M15 44H315M15 78H315" stroke="#d9e0f6" stroke-dasharray="4 5" fill="none"/><path d="M15 12Q50 75 85 76L85 25Q115 60 145 63L145 22Q175 46 205 49L205 18Q250 32 310 35" fill="none" stroke="#4457e8" stroke-width="2.6" stroke-linecap="round"/><g fill="#687998" font-size="9"><text x="12" y="99">起始</text><text x="77" y="99">1天</text><text x="139" y="99">3天</text><text x="201" y="99">7天</text><text x="285" y="99">30天</text></g></svg>'}
 function calendarHtml(){let t=new Date(),y=t.getFullYear(),m=t.getMonth(),n=new Date(y,m+1,0).getDate(),offset=(new Date(y,m,1).getDay()+6)%7;return '<div class="card"><b>'+y+'年 '+(m+1)+'月</b><div class="week" style="margin-top:15px">'+['一','二','三','四','五','六','日'].map(d=>'<span class="muted">'+d+'</span>').join('')+Array(offset).fill('<span></span>').join('')+Array.from({length:n},(_,i)=>{let x=localDate(new Date(y,m,i+1));return '<button class="day '+(S.checks.includes(x)?'done ':'')+(i+1===t.getDate()?'today':'')+'" '+A('toast('+J(x+(S.checks.includes(x)?' 已打卡':' 未打卡'))+')')+'>'+(i+1)+'</button>'}).join('')+'</div></div>'}
 function importSheet(){modal('导入学习资料','<p class="muted">手动输入及粘贴不限；拍照、相册与文档共用 '+(vip()?'VIP不限':quota('file')+' 份免费解锁额度')+'</p><div class="grid">'+tile('camera','拍照导入','智能识别',"pickFile('拍照')")+tile('image','相册图片','智能识别',"pickFile('相册')")+tile('file','PDF文件','智能文档解析',"pickFile('PDF')")+tile('file','Word文件','智能文档解析',"pickFile('Word')")+tile('edit','手动输入','自由编辑',"newText('手动输入')")+tile('paste','粘贴文本','不限次数',"newText('粘贴文本')")+'</div>')}
@@ -1571,31 +1605,81 @@ function toolsHtml() {
         + '<div class="profilegroup">' + listitem('settings', '设置与偏好', '昵称、提醒与数据管理', "go('settings')") + listitem('help', '帮助与反馈', '使用说明及反馈', "go('help')") + listitem('shield', '会员与续费说明', '一次性套餐 · 到期不续费', 'complianceModal("membershipTerms")') + '</div>';
 }
 
-function detailHtml(d) {
-    const p = progress(d), isLocked = locked(d);
-    return '<div class="detailpanel"><div class="detailhead">' + cover(d) + '<div class="docinfo"><span class="roundtag">' + e(d.cat) + '</span><h1>' + e(d.title) + '</h1><div class="meta">' + (d.official ? '官方资料 · 示例' : '我的学习资料') + ' · ' + parts(d).length + ' 段</div></div></div>'
-        + '<div class="info" style="margin-bottom:8px"><b style="font-size:14px">掌握进度</b><strong style="color:var(--green);font-size:17px">' + p + '%</strong></div>'
-        + '<div class="progress"><i style="width:' + p + '%"></i></div></div>'
-        + (isLocked ? '<div class="notice">' + ic('lock') + ' 仅展示资料预览，开通VIP解锁完整内容。</div>' : '')
-        + section('编辑工具')
-        + '<div class="edittools">'
-        + '<button ' + A('openBlankPicker()') + '><span class="chipicon">' + ic('blank') + '</span><b>挖空</b><small>选择挖空方式</small></button>'
-        + '<button ' + A('go("edit",{id:' + J(d.id) + '})') + '><span class="chipicon">' + ic('edit') + '</span><b>块编辑</b><small>修改原文分段</small></button>'
-        + '<button ' + A('detailTab(2)') + '><span class="chipicon">' + ic('paste') + '</span><b>笔记</b><small>记录学习心得</small></button>'
+/* ===== V4.1 全文阅读 + 底部工具栏（点开资料先读全文，再自选工具） ===== */
+function readerHtml(d) {
+    const p = progress(d), ps = parts(d), isLocked = locked(d);
+    const body = ps.map((x, i) => '<p class="reader-p" id="rp-' + i + '"><span class="rp-no">' + String(i + 1).padStart(2, '0') + '</span>' + e(isLocked ? (i === 0 ? x.slice(0, 55) + '…' : '开通 VIP 后查看完整原文') : x) + '</p>').join('');
+    return '<div class="reader">'
+        + '<div class="reader-summary">'
+        + '<div class="reader-tags"><span class="roundtag">' + e(d.cat) + '</span>'
+        + (ctx.review ? '<span class="roundtag gold">待复习</span>' : '')
+        + '<span class="muted">' + (d.official ? '官方资料' : '我的资料') + ' · ' + ps.length + ' 段</span></div>'
+        + '<h1>' + e(d.title) + '</h1>'
+        + '<div class="reader-prog"><div class="progress"><i style="width:' + p + '%"></i></div><strong>' + p + '%</strong><span>掌握进度</span></div>'
         + '</div>'
-        + section('背书工具')
-        + '<div class="studybox"><div class="studytools">'
-        + studytool('speaker', '朗读文本', '听读与循环', 'startRead()')
-        + studytool('quiz', 'AI出题', quotaTxt('quiz'), 'startQuiz()')
-        + studytool('spark', 'AI督背', quotaTxt('coach'), 'startCoach()')
-        + studytool('mic', '录音背书', '逐句比对与评分', 'startRecordBack()')
-        + studytool('cards', '智能闪卡', '主动回忆', 'startFlash()')
-        + studytool('compass', '发现', '更多工具与AI问问', "go('tools')")
-        + '</div></div>'
-        + section('原文与目录')
-        + '<div class="detail-tabs">' + ['原文', '目录', '笔记'].map((t, i) => btn(t, 'detailTab(' + i + ')', (ctx.detailTab || 0) === i ? 'active' : '')).join('') + '</div>'
-        + detailContent(d)
-        + (S.quizzes.some(q => q.doc === d.id) ? section('测试记录') + S.quizzes.filter(q => q.doc === d.id).map(q => listitem('quiz', q.questions.length + '题练习', q.finished ? '已完成 · 可查看' : '未完成 · 继续答题', 'openSavedQuiz(' + J(q.id) + ')')).join('') : '');
+        + (isLocked ? '<div class="notice reader-lock">' + ic('lock') + ' 当前为内容预览，开通 VIP 解锁全文与全部背书工具。</div>' : '')
+        + '<div class="reader-bar"><span>全文阅读</span><button ' + A('catalogModal()') + '>' + ic('book') + ' 目录 · ' + ps.length + ' 段</button></div>'
+        + '<div class="reader-body">' + body + '</div>'
+        + (S.quizzes.some(q => q.doc === d.id) ? section('测试记录') + S.quizzes.filter(q => q.doc === d.id).map(q => listitem('quiz', q.questions.length + '题练习', q.finished ? '已完成 · 可查看' : '未完成 · 继续答题', 'openSavedQuiz(' + J(q.id) + ')')).join('') : '')
+        + '</div>';
+}
+
+function readerTools(d) {
+    const items = [
+        ['blank', '挖空', "readerTool('blank')"],
+        ['speaker', '朗读', "readerTool('read')"],
+        ['quiz', 'AI出题', "readerTool('quiz')"],
+        ['spark', 'AI督背', "readerTool('coach')"],
+        ['mic', '录音背书', "readerTool('record')"],
+        ['cards', '智能闪卡', "readerTool('flash')"],
+        ['paste', '笔记', "readerTool('notes')"],
+        ['edit', '块编辑', "readerTool('edit')"],
+        ['compass', '发现', "readerTool('discover')"]
+    ];
+    return '<div class="readerbar" role="toolbar" aria-label="学习工具">'
+        + items.map(x => '<button class="rt-item" ' + A(x[2]) + '><span class="rt-ico">' + ic(x[0]) + '</span><span>' + x[1] + '</span></button>').join('')
+        + '</div>';
+}
+
+function readerTool(k) {
+    const d = doc();
+    if (k === 'discover') return go('tools');
+    if (locked(d)) return pay('开通 VIP 解锁全文与背书工具', () => readerTool(k));
+    if (k === 'blank') return openBlankPicker();
+    if (k === 'read') return startRead();
+    if (k === 'quiz') return startQuiz();
+    if (k === 'coach') return startCoach();
+    if (k === 'record') return startRecordBack();
+    if (k === 'flash') return startFlash();
+    if (k === 'notes') return go('notes', { id: d.id });
+    if (k === 'edit') return d.official ? toast('官方资料不可编辑') : go('edit', { id: d.id });
+}
+
+function catalogModal() {
+    const ps = parts(doc());
+    modal('全文目录', '<div class="catlist">' + ps.map((p, i) =>
+        '<button ' + A('scrollToPart(' + i + ')') + '><span class="rp-no">' + String(i + 1).padStart(2, '0') + '</span><b>' + e(p.slice(0, 22)) + (p.length > 22 ? '…' : '') + '</b></button>'
+    ).join('') + '</div>');
+}
+
+function scrollToPart(i) {
+    closeSheet();
+    const el = document.querySelector('#rp-' + i);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function notesHtml(d) {
+    return '<div class="notes-page"><div class="notice">资料：' + e(d.title) + '</div>'
+        + '<label class="field">学习笔记<textarea id="noteText" style="min-height:320px" placeholder="记录知识重点、易错处和记忆心得">' + e(S.notes[d.id] || '') + '</textarea></label>'
+        + '<p class="muted">笔记保存在当前设备，可随时回来补充。</p></div>';
+}
+
+function saveNotes() {
+    const d = doc();
+    S.notes[d.id] = document.querySelector('#noteText')?.value || '';
+    save();
+    toast('笔记已保存');
+    back();
 }
 
 function startRecordBack() {
@@ -1639,10 +1723,10 @@ function blankPick(mode) {
         if (!d.blanks && !can('blank')) return pay('AI挖空免费体验已用完', () => blankPick(0));
         if (!d.blanks) { d.blanks = true; consume('blank'); save(); }
         learn = { level: 1, part: 0, reveal: [], manual: [], mode: 'ai', editing: false };
-        go('learn', { id });
+        go('learn', { id, review: !!ctx.review });
     } else if (mode === 1) {
         learn = { level: 1, part: 0, reveal: [], manual: d.manual || [], mode: 'manual', editing: true };
-        go('learn', { id });
+        go('learn', { id, review: !!ctx.review });
         toast('点击词句选择或取消挖空，完成后点「完成选词」');
     } else if (mode === 2) {
         d.manual = [];
@@ -1652,7 +1736,7 @@ function blankPick(mode) {
         });
         save();
         learn = { level: 1, part: 0, reveal: [], manual: d.manual, mode: 'manual', editing: false };
-        go('learn', { id });
+        go('learn', { id, review: !!ctx.review });
         toast('已按规则生成挖空');
     } else {
         const keys = ['不以', '学', '之', '者', '也', '则', '故', '而', '其', '是', '有', '为'];
@@ -1662,7 +1746,7 @@ function blankPick(mode) {
         });
         save();
         learn = { level: 1, part: 0, reveal: [], manual: d.manual, mode: 'manual', editing: false };
-        go('learn', { id });
+        go('learn', { id, review: !!ctx.review });
         toast('已按模板关键词生成挖空');
     }
 }
