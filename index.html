@@ -2505,5 +2505,30 @@ readerHtml=function(d){
   const out=_v47ReaderHtml(d);
   return out;
 };
+
+/* V4.7 follow-up: retain the originating screen and limit rating prompt to onboarding exits */
+let rsNewUserVipExit=false;
+const _v47FinishOnboarding=finishOnboarding;
+finishOnboarding=function(){rsNewUserVipExit=true;return _v47FinishOnboarding();};
+const _v47TrackGo=go;
+go=function(r,c={}){
+  if(r==='detail'&&route!=='detail')rsDocReturn={route,ctx:{...ctx},scroll:document.querySelector('.main')?.scrollTop||0};
+  if(r==='vip')rsVipExitConfirmed=false;
+  return _v47TrackGo(r,c);
+};
+exitVip=function(){
+  if(route!=='vip')return _origCloseVip();
+  if(!rsVipExitConfirmed){
+    rsVipExitConfirmed=true;rsVipRetShown=true;closeSheet();
+    toast('会员方案已为你保留，想继续免费学习时再点一次');
+    return;
+  }
+  rsVipRetShown=true;S.retentionDismiss=day();save();closeSheet();
+  const invite=rsNewUserVipExit&&!S.rating&&S.ratingDismiss!==day()&&!S.ratingInvites.includes(day());
+  if(onboardVipPending){onboardVipPending=false;if(invite)S.ratingInvites.push(day());save();}
+  rsNewUserVipExit=false;
+  _origCloseVip();
+  if(invite)laterModal(()=>{if(!document.querySelector('#app .panel')&&!S.rating){ratingDraft=0;complianceModal('rating')}},240);
+};
 </script>
 </body></html>
