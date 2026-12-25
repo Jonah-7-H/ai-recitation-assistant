@@ -704,6 +704,31 @@ body{background:#e4e8e1}
 .manual-hint button,.reader-clear button{white-space:nowrap}
 .manual-hint .icon{color:#9f7a35}
 
+
+/* V4.3 文档挖空编辑工作台 */
+.fixedbar:has(.editDock){padding:0;gap:0;display:block;background:#fff;border-top:1px solid var(--line)}
+.reader.cloze-editing .reader-body{box-shadow:none;border-color:#e8e5dc;background:#fffefa}
+.reader.cloze-editing .reader-p{font-size:16px;line-height:2.02;color:#303b35}
+.reader-bar-actions{display:flex;align-items:center;gap:7px}
+.reader-bar-actions .btn{min-height:30px;padding:5px 9px;font-size:10.5px}
+.reader-bar-actions button.active{background:var(--green);color:#fff}
+.editDock{padding:7px 10px max(9px,env(safe-area-inset-bottom,0px));background:#fff}
+.edit-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.edit-tool{min-width:0;min-height:49px;border:1px solid var(--line);background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 3px;color:#354a3e;font-size:10.5px;font-weight:800;white-space:nowrap}
+.edit-tool .icon{width:16px;height:16px;flex:none}
+.edit-tool.edit-ai{background:var(--green);border-color:var(--green);color:#fff}
+.edit-summary{display:flex;align-items:center;justify-content:space-between;margin:8px 3px 0;color:#68756c;font-size:11px}
+.edit-summary b{font-size:16px;color:var(--green);margin:0 3px}
+.edit-summary button{color:#9b6258;border:1px solid #e6d9d4;border-radius:9px;padding:6px 10px;font-size:10.5px}
+.edit-summary button:disabled{opacity:.45}
+.edit-hint{text-align:center;color:#9aa199;font-size:9.5px;margin-top:5px}
+.blank-rate{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+.blank-rate button{border:1px solid var(--line);border-radius:11px;padding:10px 3px;background:#fff;display:flex;flex-direction:column;gap:3px;color:#34473d;font-size:11px}
+.blank-rate button.on{background:var(--green-soft);border-color:#91ad9c;color:var(--green)}
+.blank-rate small,.blank-option small{font-size:10px;color:var(--soft);font-weight:500}
+.blank-options{display:grid;gap:7px;margin:12px 0}
+.blank-option{display:grid;grid-template-columns:1fr auto;gap:3px 10px;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.blank-option b{font-size:12px}.blank-option small{grid-column:1}.blank-option i{grid-column:2;grid-row:1/3;align-self:center;color:var(--green);font-style:normal;font-size:18px}
 </style></head><body><div class="shell"><aside class="debugpanel" aria-label="原型调试中心"><div class="brand"><span class="mark">✧</span><div>AI背书神器<br><span class="small">V4.2 · 原型调试中心</span></div></div><p class="devnote">产品评审专用 · 所有学习、导入、录音与购买均为本地模拟，不产生真实扣款、不录制麦克风、不上传资料。</p>
 <div><button class="dev-main" data-debug="fresh">重新体验新用户流程</button><div class="devgrid"><button data-debug="replay">仅重播引导</button><button data-debug="offerReset">重置新人活动</button><button data-debug="offerExpired">隐藏新人活动</button><button data-debug="offerUsed">模拟已结束活动</button><button data-debug="ratingReset">重置评分</button></div></div>
 <div><h3>弹窗测试</h3><div class="devgrid"><button data-debug="offer">预览新人活动</button><button data-debug="rating">预览应用评分</button><button data-debug="ratingReady">模拟评分触发条件</button><button data-debug="retention">预览会员挽留</button><button data-debug="quota">预览额度不足</button><button data-debug="paySuccess">预览购买成功</button><button data-debug="permission">预览权限说明</button><button data-debug="calendar">预览日历提醒</button><button data-debug="membershipTerms">预览会员与续费说明</button></div></div>
@@ -735,7 +760,7 @@ function seg(items,val,fn){return '<div class="seg">'+items.map((t,i)=>btn(t,fn+
 function status(){return '<div class="status"><span>9:41</span><span class="status-right">'+ic('signal')+ic('wifi')+ic('battery','battery')+'</span></div>'}
 function header(t,right='',root=false){return '<div class="header">'+(root?'<div class="brand"><span class="mark">'+ic('book')+'</span>'+e(t)+'</div>':ib('back',route==='vip'?'closeVip()':'back()','返回')+title(t))+'<div class="right">'+right+'</div></div>'}
 function nav(){return '<nav class="nav">'+[['home','home','首页'],['library','library','资料库'],['plus','plus','导入'],['review','review','复习'],['profile','user','我的']].map(([r,i,t])=>'<button class="'+(r===route?'active ': '')+(r==='plus'?'plus':'')+'" '+A(r==='plus'?"importSheet()":"switchTab('"+r+"')")+'>'+(r==='plus'?'<div class="pluscircle">'+ic(i)+'</div>':ic(i))+'<span>'+t+'</span></button>').join('')+'</nav>'}
-function go(r,c={}){if(recording)stopRecord(false);if(tts)stopTTS();stack.push({route,ctx:{...ctx},scroll:document.querySelector('.main')?.scrollTop||0});route=r;ctx=c;render()}
+function go(r,c={}){if(r==='detail'){rsClozeEditOn=true;rsManualOn=false;rsHidden=true;rsEditHistory=[];rsEditFuture=[]}if(recording)stopRecord(false);if(tts)stopTTS();stack.push({route,ctx:{...ctx},scroll:document.querySelector('.main')?.scrollTop||0});route=r;ctx=c;render()}
 function switchTab(r){if(recording)stopRecord(false);if(tts)stopTTS();stack=[];route=r;ctx={};render()}
 function back(){if(recording)stopRecord(false);if(tts)stopTTS();const p=stack.pop();if(p){route=p.route;ctx=p.ctx;render();document.querySelector('.main')?.scrollTo(0,p.scroll)}else switchTab('home')}
 function repaint(){const sc=document.querySelector('.main')?.scrollTop||0;render();document.querySelector('.main')?.scrollTo(0,sc)}
@@ -774,7 +799,7 @@ b='<div class="reviewtop"><div class="left"><span class="roundtag">今日复习<
 case 'profile':h=header('我的',ib('settings',"go('settings')",'设置'),true);
 b='<div class="profile"><div class="avatar">'+e(S.name.slice(0,1))+'</div><div style="flex:1"><b style="font-size:22px">'+e(S.name)+'</b><div class="muted">'+(vip()?'VIP 有效期至 '+new Date(S.vipUntil).toLocaleDateString():'普通用户 · 开启学习之旅')+'</div></div>'+ib('edit',"go('settings')",'编辑昵称')+'</div><div class="premium"><span class="small"> AI背书 VIP </span><h2>'+(vip()?'会员权益已开启':'让学习更进一步')+'</h2><p>完整资料库 · AI督背 · 智能出题与闪卡</p>'+btn(vip()?'续费会员':'开通 VIP 会员',"pay('会员权益')",'')+'</div>'+section('我的学习数据','详细报告 ›',"go('stats')")+statbar()+'<div class="profilegroup">'+listitem('calendar','学习打卡','连续学习与成就',"go('checkin')")+listitem('star','我的收藏','资料与闪卡收藏',"go('favorites')")+listitem('clock','学习记录','历史学习活动',"go('history')")+listitem('quiz','错题本',S.wrong.length+' 道已记录错题',"go('wrong')")+'</div>'+section('更多设置')+'<div class="profilegroup">'+listitem('spark','工具与发现','AI问问、学习报告与更多工具',"go('tools')")+listitem('settings','设置与偏好','昵称、提醒与数据管理',"go('settings')")+listitem('help','帮助与反馈','使用说明及反馈',"go('help')")+listitem('shield','会员与续费说明','一次性套餐 · 到期不续费','complianceModal("membershipTerms")')+listitem('shield','隐私政策与用户协议','','go("policy")')+'</div>';n=true;break;
 case 'personalDocs':case 'search':case 'favorites':h=header(route==='favorites'?'我的收藏':route==='search'?'搜索资料':'我的资料',ib('plus','importSheet()','导入'));b=search(query,'setQuery(this.value)')+'<div id="docs">'+personalRows()+'</div>';break;
-case 'detail':{h=header('资料详情',ib('star','toggleFav()','收藏')+ib('more','docMenu('+J(d.id)+')','更多'));b=readerHtml(d);f=readerTools(d);break}
+case 'detail':{h=header(rsClozeEditOn?'挖空编辑':'资料详情',rsClozeEditOn?ib('undo','readerUndo()','撤销')+ib('redo','readerRedo()','重做')+btn('完成','finishReaderEdit()','primary','check'):ib('star','toggleFav()','收藏')+ib('more','docMenu('+J(d.id)+')','更多'));b=readerHtml(d);f=readerTools(d);break}
 case 'notes':h=header('学习笔记',ib('more','docMenu('+J(d.id)+')','更多'));b=notesHtml(d);f=btn('保存笔记','saveNotes()','primary','check');break;
 case 'import':case 'edit':h=header(route==='edit'?'编辑资料':'资料预览');b='<div class="notice">'+e(ctx.source||'手动输入')+' · '+(ctx.sim?'已提取文字内容，请核对并编辑':'原文可编辑，保存后进入个人资料库')+'</div><label class="field">资料名称<input id="docTitle" value="'+e(ctx.title||d?.title||'')+'" placeholder="如：中国古代文学"></label><label class="field">分类<input id="docCat" value="'+e(ctx.cat||d?.cat||'未分类')+'"></label><label class="field">原始内容<textarea id="docText" placeholder="输入或粘贴学习资料">'+e(ctx.text??d?.text??'')+'</textarea></label>'+btn('AI智能分段 · '+quotaTxt('segment'),'segmentDraft()','secondary','spark')+'<p class="muted">智能分段仅调整段落，不改写原文；支持拍照、PDF、Word 多种导入方式。</p>';f=btn('保存资料','saveDraft()');break;
 case 'learn':{h=header('挖空背诵',ib('more','learnMenu()','背诵设置'));let ps=parts(d),p=ps[Math.min(learn.part,ps.length-1)]||d.text;b='<div class="modebar">'+btn('AI挖空','makeBlanks()',learn.mode==='ai'?'active':'')+btn('手动挖空','manualMode()',learn.mode==='manual'?'active':'')+'<span class="muted">第 '+(learn.part+1)+' / '+ps.length+' 段</span></div><div class="learnmeta"><div class="progress"><i style="width:'+((learn.part+1)/ps.length*100)+'%"></i></div><small>'+Math.round((learn.part+1)/ps.length*100)+'%</small></div>'+seg(['简单','普通','困难','全文'],learn.level,'setLevel')+'<div class="reading"><div class="info"><span class="roundtag">原文背诵</span><span class="muted">第 '+(learn.part+1)+' 段</span></div><h1 style="margin-top:16px">'+e(d.title)+'</h1><div class="paragraph">'+renderBlank(p,d)+'</div></div>'+(learn.editing?'':'<div class="learn-actions">'+btn('显示／隐藏答案','toggleAnswer()','secondary','eye')+btn('手动选词','manualMode()','outline','edit')+'</div>')+'<div class="learn-actions">'+btn('上一段','movePart(-1)','outline','back').replace('<button','<button '+(learn.part===0?'disabled':''))+btn('下一段','movePart(1)','outline','right').replace('<button','<button '+(learn.part>=ps.length-1?'disabled':''))+'</div><p class="muted">'+(learn.editing?'选中需要挖空的词句，然后点击完成选词。':'点击浅灰挖空查看答案，再次点击隐藏。')+'</p>';f=learn.editing?btn('完成选词，开始背诵','finishManual()','primary','check'):btn('待巩固','finishLearn(.4)','secondary')+btn('已掌握','finishLearn(1)','primary','check');break}
@@ -1685,6 +1710,7 @@ function toolsHtml() {
 /* ===== V4.2 备忘录式阅读页：涂鸦 / 页内两类挖空 / 朗读小弹窗 ===== */
 let rsDoodleOn = false, rsErase = false, rsColor = '#235748', rsSize = 2.6, rsDrawing = false, rsStroke = null;
 let rsManualOn = false, rsHidden = true, rsSelPop = null, rsPending = null, rsAudioRange = false;
+let rsClozeEditOn = false, rsBlankRate = .4, rsEditHistory = [], rsEditFuture = [];
 let rsAudioOpen = false, rsAudioPlaying = false, rsAudioTimer = null, rsAudioPos = 0, rsAudioSpeed = 1;
 let rsAudioText = '', rsAudioLabel = '全文', rsAudioCharged = false;
 
@@ -1716,7 +1742,7 @@ function readerPara(d, x, i, isLocked) {
 function readerHtml(d) {
     const p = progress(d), ps = parts(d), isLocked = locked(d);
     const body = ps.map((x, i) => readerPara(d, x, i, isLocked)).join('');
-    return '<div class="reader' + (rsDoodleOn ? ' doodling' : '') + (rsManualOn ? ' blanking' : '') + '">'
+    return '<div class="reader' + (rsDoodleOn ? ' doodling' : '') + (rsManualOn ? ' blanking' : '') + (rsClozeEditOn ? ' cloze-editing' : '') + '">'
         + '<div class="reader-summary">'
         + '<div class="reader-tags"><span class="roundtag">' + e(d.cat) + '</span>'
         + (ctx.review ? '<span class="roundtag gold">待复习</span>' : '')
@@ -1725,7 +1751,7 @@ function readerHtml(d) {
         + '<div class="reader-prog"><div class="progress"><i style="width:' + p + '%"></i></div><strong>' + p + '%</strong><span>掌握进度</span></div>'
         + '</div>'
         + (isLocked ? '<div class="notice reader-lock">' + ic('lock') + ' 当前为内容预览，开通 VIP 解锁全文与全部背书工具。</div>' : '')
-        + '<div class="reader-bar"><span>全文阅读' + (rsManualOn ? ' · 选词挖空中' : rsDoodleOn ? ' · 涂鸦中' : '') + '</span><button ' + A('catalogModal()') + '>' + ic('book') + ' 目录 · ' + ps.length + ' 段</button></div>'
+        + '<div class="reader-bar"><span>' + (rsClozeEditOn ? '圈选关键词 · 点击完成保存' : '全文阅读' + (rsManualOn ? ' · 选词挖空中' : rsDoodleOn ? ' · 涂鸦中' : '')) + '</span><span class="reader-bar-actions">' + (rsClozeEditOn ? btn(rsManualOn ? '退出圈选' : '圈圈', 'toggleManualMode()', rsManualOn ? 'active' : 'outline', 'blank') : '') + '<button ' + A('catalogModal()') + '>' + ic('book') + ' 目录 · ' + ps.length + ' 段</button></span></div>'
         + (rsDoodleOn ? doodlePalette() : '')
         + (rsManualOn ? '<div class="manual-hint">' + ic('blank') + '<span>在原文中拖选文字，点小窗「挖空」即可标记；点挖空处可显示／隐藏</span>' + btn('完成', 'toggleManualMode()', 'link') + '</div>' : '')
         + '<div class="reader-paper" id="readerPaper"><div class="reader-body" id="readerBody">' + body + '</div><canvas class="doodle-canvas" id="doodleCanvas"></canvas></div>'
@@ -1735,8 +1761,14 @@ function readerHtml(d) {
 }
 
 function readerTools(d) {
+    if (rsClozeEditOn) return '<div class="editDock"><div class="edit-actions">'
+        + '<button class="edit-tool edit-ai" ' + A('aiBlankConfig()') + '>' + ic('spark') + '<span>AI挖空</span></button>'
+        + '<button class="edit-tool" ' + A('toggleManualMode()') + '>' + ic('blank') + '<span>挖空刷</span></button>'
+        + '<button class="edit-tool" ' + A('ruleBlankModal()') + '>' + ic('help') + '<span>规则挖空</span></button>'
+        + '<button class="edit-tool" ' + A('templateBlankModal()') + '>' + ic('folder') + '<span>模板挖空</span></button>'
+        + '</div><div class="edit-summary"><span>已挖空 <b id="readerClozeCount">' + rsBlanks().length + '</b> 处</span><button ' + A('clearReaderBlanks()') + ' ' + (rsBlanks().length ? '' : 'disabled') + '>清空全部</button></div><div class="edit-hint">手动圈选原文，或用 AI 生成关键词挖空</div></div>';
     const items = [
-        ['edit', '涂鸦', 'doodle'], ['blank', '手动挖空', 'manual'], ['spark', 'AI挖空', 'aiblank'],
+        ['edit', '涂鸦', 'doodle'], ['blank', '挖空编辑', 'editmode'], ['blank', '手动挖空', 'manual'], ['spark', 'AI挖空', 'aiblank'],
         ['eye', rsHidden ? '显示答案' : '隐藏答案', 'show'], ['speaker', '朗读', 'audio'],
         ['quiz', 'AI出题', 'quiz'], ['chat', 'AI督背', 'coach'], ['mic', '录音背书', 'record'],
         ['cards', '智能闪卡', 'flash'], ['paste', '笔记', 'notes'], ['file', '块编辑', 'edit'], ['compass', '发现', 'discover']
@@ -1752,7 +1784,8 @@ function readerTool(k) {
     if (locked(d)) return pay('开通 VIP 解锁全文与背书工具', () => readerTool(k));
     if (k === 'doodle') return toggleDoodle();
     if (k === 'manual') return toggleManualMode();
-    if (k === 'aiblank') return aiBlankHere();
+    if (k === 'editmode') { rsClozeEditOn = true; rsManualOn = false; repaint(); return; }
+    if (k === 'aiblank') return aiBlankConfig();
     if (k === 'show') return toggleAllBlanks();
     if (k === 'audio') return openReaderAudio();
     if (k === 'quiz') return startQuiz();
@@ -1894,6 +1927,7 @@ function handleSelection() {
 }
 function applyManualBlank() {
     if (!rsPending) return;
+    readerSaveUndo();
     const arr = rsBlanks();
     for (let i = arr.length - 1; i >= 0; i--)
         if (arr[i].p === rsPending.p && arr[i].s < rsPending.e && rsPending.s < arr[i].e) arr.splice(i, 1);
@@ -1913,22 +1947,83 @@ function redrawParas() {
     initDoodle();
     const cnt = document.querySelector('.reader-clear span');
     if (cnt) cnt.textContent = '已挖空 ' + rsBlanks().length + ' 处';
+    const editCount = document.querySelector('#readerClozeCount');
+    if (editCount) editCount.textContent = rsBlanks().length;
 }
 function clearReaderBlanks() {
+    if (!rsBlanks().length) return;
+    readerSaveUndo();
     rsBlanks().length = 0;
     save();
     redrawParas();
     toast('已清空本页挖空');
 }
+function readerSaveUndo() {
+    rsEditHistory.push(JSON.stringify(rsBlanks()));
+    if (rsEditHistory.length > 30) rsEditHistory.shift();
+    rsEditFuture = [];
+}
+function readerUndo() {
+    if (!rsEditHistory.length) return toast('没有可撤销的操作');
+    rsEditFuture.push(JSON.stringify(rsBlanks()));
+    S.readerBlanks[doc().id] = JSON.parse(rsEditHistory.pop());
+    save(); redrawParas(); toast('已撤销');
+}
+function readerRedo() {
+    if (!rsEditFuture.length) return toast('没有可重做的操作');
+    rsEditHistory.push(JSON.stringify(rsBlanks()));
+    S.readerBlanks[doc().id] = JSON.parse(rsEditFuture.pop());
+    save(); redrawParas(); toast('已重做');
+}
+function finishReaderEdit() {
+    rsClozeEditOn = false; rsManualOn = false; resetSel();
+    window.getSelection()?.removeAllRanges(); save(); repaint();
+    toast('挖空方案已保存，可从学习工具再次编辑');
+}
+function aiBlankConfig() {
+    if (!can('blank')) return pay('AI挖空体验已用完', () => aiBlankConfig());
+    const opts = [[.2,'简单','约 20%'],[.4,'普通','约 40%'],[.7,'困难','约 70%'],[1,'全文','全部关键词']];
+    modal('AI智能挖空','<p class="muted">选择挖空强度，AI按资料内容生成关键词挖空；生成结果可以撤销。</p><div class="blank-rate">'+opts.map(([v,n,d])=>'<button class="'+(v===rsBlankRate?'on':'')+'" '+A('setBlankRate('+v+')')+'><b>'+n+'</b><small>'+d+'</small></button>').join('')+'</div><p class="muted">免费用户剩余 '+quota('blank')+' 次体验</p>'+btn('生成挖空','confirmAiBlank()','primary','spark'));
+}
+function setBlankRate(v) { rsBlankRate = Number(v); aiBlankConfig(); }
+function confirmAiBlank() { closeSheet(); aiBlankHere(); }
+function ruleBlankModal() {
+    modal('规则挖空','<p class="muted">按知识类型在当前原文里标记内容，结果可继续手动调整。</p><div class="blank-options">'+[['term','关键概念','优先选较长的知识词组'],['number','数字信息','年份、数量、比例与日期'],['conclusion','段落结论','每段最后一句关键结论']].map(([k,t,d])=>'<button class="blank-option" '+A("applyRuleBlank('"+k+"')")+'><b>'+t+'</b><small>'+d+'</small><i>›</i></button>').join('')+'</div>');
+}
+function templateBlankModal() {
+    modal('模板挖空','<p class="muted">套用常用背诵结构；模板只标记挖空位置，不改写原文。</p><div class="blank-options">'+[['.2','轻量回忆','约 20% · 适合初次熟悉'],['.4','关键词背诵','约 40% · 推荐'],['.7','高强度背诵','约 70% · 适合考前']].map(([v,t,d])=>'<button class="blank-option" '+A('applyTemplateBlank('+v+')')+'><b>'+t+'</b><small>'+d+'</small><i>›</i></button>').join('')+'</div>');
+}
+function applyRuleBlank(kind) {
+    closeSheet(); readerSaveUndo(); const d=doc(), out=[];
+    parts(d).forEach((p,pi)=>{
+        let matches=[];
+        if(kind==='number') matches=[...p.matchAll(/\d+(?:[年月日%％个次章])?/g)];
+        else if(kind==='conclusion'){
+            const end=Math.max(p.lastIndexOf('。'),p.lastIndexOf('！'),p.lastIndexOf('？'));
+            if(end>=0){const start=Math.max(p.lastIndexOf('。',end-1),p.lastIndexOf('！',end-1),p.lastIndexOf('？',end-1))+1;matches=[{index:start,0:p.slice(start,end+1)}]}
+        } else {
+            let pos=0; chunks(p).forEach((x,i)=>{if(x.length>=3 && /[\u3400-\u9fff]/.test(x) && i%4===1)matches.push({index:pos,0:x});pos+=x.length});
+        }
+        matches.forEach(m=>{const txt=m[0]||'';if(txt.trim())out.push({p:pi,s:m.index,e:m.index+txt.length,ai:false})});
+    });
+    S.readerBlanks[d.id]=out; save(); redrawParas(); toast('规则挖空已应用 · '+out.length+' 处');
+}
+function applyTemplateBlank(rate) {
+    closeSheet(); readerSaveUndo(); const d=doc(), out=[];
+    parts(d).forEach((p,pi)=>{let pos=0;chunks(p).forEach((x,i)=>{if(x.length>=2 && /[\u3400-\u9fffA-Za-z0-9]/.test(x) && ((i*37+pi*11)%100)<Math.round(rate*100))out.push({p:pi,s:pos,e:pos+x.length,ai:false});pos+=x.length})});
+    S.readerBlanks[d.id]=out; save(); redrawParas(); toast('模板挖空已应用 · '+out.length+' 处');
+}
+
 function aiBlankHere() {
-    if (!can('blank')) return pay('AI挖空体验已用完', () => aiBlankHere());
+    if (!can('blank')) return pay('AI挖空体验已用完', () => aiBlankConfig());
+    readerSaveUndo();
     consume('blank');
     const d = doc(), arr = rsBlanks();
     arr.length = 0;
     parts(d).forEach((p, pi) => {
         let off = 0;
         chunks(p).forEach((x, i) => {
-            if (/[\u3400-\u9fffA-Za-z0-9]/.test(x) && x.length >= 2 && ((i * 37 + pi * 11) % 100) < 34) arr.push({ p: pi, s: off, e: off + x.length, ai: true });
+            if (/[\u3400-\u9fffA-Za-z0-9]/.test(x) && x.length >= 2 && ((i * 37 + pi * 11) % 100) < Math.round(rsBlankRate * 100)) arr.push({ p: pi, s: off, e: off + x.length, ai: true });
             off += x.length;
         });
     });
