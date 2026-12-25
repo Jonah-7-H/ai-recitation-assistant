@@ -644,7 +644,67 @@ body{background:#e4e8e1}
 .catlist button b{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notes-page .notice{margin-top:12px}
 
-</style></head><body><div class="shell"><aside class="debugpanel" aria-label="原型调试中心"><div class="brand"><span class="mark">✧</span><div>AI背书神器<br><span class="small">V4.1 · 原型调试中心</span></div></div><p class="devnote">产品评审专用 · 所有学习、导入、录音与购买均为本地模拟，不产生真实扣款、不录制麦克风、不上传资料。</p>
+/* ===== V4.2 备忘录式阅读页 ===== */
+.reader-paper{position:relative}
+.reader.blanking .reader-body{user-select:text;-webkit-user-select:text}
+.reader.doodling .reader-body{user-select:none;-webkit-user-select:none}
+.doodle-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none;z-index:3}
+.reader.doodling .doodle-canvas{pointer-events:auto;cursor:crosshair}
+.reader-p{font-size:15.5px;line-height:1.95;letter-spacing:.2px;color:#2a4036;margin:0 0 18px;white-space:pre-wrap;scroll-margin-top:12px;position:relative;padding-left:30px}
+.reader-p:before{content:attr(data-no);position:absolute;left:0;top:5px;display:grid;place-items:center;min-width:20px;height:18px;padding:0 4px;border-radius:5px;background:var(--green-soft);color:var(--green);font-size:9.5px;font-weight:800;font-family:ui-monospace,monospace}
+.reader-p:last-child{margin-bottom:4px}
+.reader-body{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow);min-height:180px}
+.reader-blank{background:#dfe7e0;color:transparent;border-radius:4px;padding:0 2px;box-shadow:inset 0 -1px #b9cabe;cursor:pointer;transition:color .15s,background .15s}
+.reader-blank.on{color:#1e6a4d;background:#e7f2e8}
+.reader-blank:active{transform:scale(.98)}
+.doodle-palette{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 9px;margin:0 0 9px;box-shadow:var(--shadow);flex-wrap:wrap}
+.dp-label{font-size:11px;font-weight:800;color:var(--green);margin-right:2px}
+.dp-color{width:20px;height:20px;border-radius:50%;flex:none;border:2px solid transparent;box-shadow:0 0 0 1px #ffffffd0}
+.dp-color.on{border-color:#fff;box-shadow:0 0 0 2px var(--green)}
+.dp-size,.dp-tool,.dp-done{font-size:10.5px;font-weight:750;color:#4a6355;background:#f2f6f1;border-radius:8px;padding:5px 8px;flex:none}
+.dp-size.on,.dp-tool.on{background:var(--green-soft);color:var(--green)}
+.dp-done{margin-left:auto;background:var(--green);color:#fff}
+.manual-hint{display:flex;align-items:center;gap:8px;background:var(--gold-soft);border-radius:12px;padding:9px 11px;margin:0 0 9px;color:#8a6524;font-size:10.5px;line-height:1.45}
+.manual-hint .icon{width:15px;height:15px;flex:none}
+.manual-hint span{flex:1}
+.manual-hint button{font-size:11px;color:#8a6524;flex:none;padding:4px 2px}
+.reader-clear{display:flex;align-items:center;justify-content:space-between;margin:8px 3px 0;font-size:10.5px;color:var(--soft)}
+.reader-clear button{font-size:11px}
+.sel-pop{position:absolute;z-index:25;display:flex;gap:4px;background:#20332c;color:#fff;border-radius:11px;padding:5px;box-shadow:0 8px 22px #14291f44;animation:hmPop .16s ease both}
+.sel-pop button{font-size:11px;font-weight:750;color:#dcebdf;padding:6px 10px;border-radius:7px;white-space:nowrap}
+.sel-pop .sp-main{background:var(--green-soft);color:var(--green)}
+.rt-item.active .rt-ico{background:var(--green);color:#fff}
+.rt-item.active{color:var(--green);font-weight:850}
+.mini-audio{position:absolute;left:12px;right:12px;bottom:74px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px 11px;box-shadow:0 14px 40px #17322740;animation:hmRise .2s ease both}
+.ma-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.ma-head b{font-size:14px;font-weight:850;color:#2a4438}
+.ma-head button{width:26px;height:26px;border-radius:8px;background:#f2f5f0;color:#6b7b70;display:grid;place-items:center}
+.ma-head .icon{width:14px;height:14px}
+.ma-range{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--soft);margin-bottom:9px}
+.ma-range>span{font-weight:750;color:#4a6355}
+.ma-range button{display:flex;align-items:center;gap:3px;background:var(--green-soft);color:var(--green);border-radius:8px;padding:4px 7px;font-size:10px;font-weight:800}
+.ma-range button .icon{width:11px;height:11px}
+.ma-range .ma-reset{background:#f2f5f0;color:#6b7b70}
+.ma-range em{margin-left:auto;font-style:normal;font-size:10px;color:var(--green);font-weight:750;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ma-tip{background:var(--gold-soft);color:#8a6524;border-radius:8px;padding:6px 9px;font-size:10px;margin-bottom:8px}
+.ma-track{height:5px;border-radius:5px;background:#e9eee8;overflow:hidden}
+.ma-track i{display:block;height:100%;border-radius:5px;background:var(--green);transition:width .3s linear}
+.ma-times{display:flex;justify-content:space-between;font-size:9.5px;color:var(--soft);margin-top:4px}
+.ma-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0}
+.ma-ctrl button{font-size:11px;font-weight:800;color:#4a6355;background:#f2f6f1;border-radius:9px;padding:7px 11px}
+.ma-ctrl .ma-play{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;padding:0}
+.ma-ctrl .ma-play .icon{width:17px;height:17px}
+.ma-speed{display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.ma-speed span{font-size:10px;color:var(--soft);margin-right:2px}
+.ma-speed button{flex:1;font-size:10.5px;font-weight:750;color:#5d7166;background:#f4f7f2;border-radius:8px;padding:5px 0}
+.ma-speed button.on{background:var(--green-soft);color:var(--green)}
+.ma-quota{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:7px;font-size:10px;color:var(--soft)}
+.ma-quota button{color:var(--green);font-weight:800;font-size:10px}
+@media (prefers-reduced-motion:reduce){.reader,.sel-pop,.mini-audio{animation:none!important}}
+.manual-hint button,.reader-clear button{white-space:nowrap}
+.manual-hint .icon{color:#9f7a35}
+
+</style></head><body><div class="shell"><aside class="debugpanel" aria-label="原型调试中心"><div class="brand"><span class="mark">✧</span><div>AI背书神器<br><span class="small">V4.2 · 原型调试中心</span></div></div><p class="devnote">产品评审专用 · 所有学习、导入、录音与购买均为本地模拟，不产生真实扣款、不录制麦克风、不上传资料。</p>
 <div><button class="dev-main" data-debug="fresh">重新体验新用户流程</button><div class="devgrid"><button data-debug="replay">仅重播引导</button><button data-debug="offerReset">重置新人活动</button><button data-debug="offerExpired">隐藏新人活动</button><button data-debug="offerUsed">模拟已结束活动</button><button data-debug="ratingReset">重置评分</button></div></div>
 <div><h3>弹窗测试</h3><div class="devgrid"><button data-debug="offer">预览新人活动</button><button data-debug="rating">预览应用评分</button><button data-debug="ratingReady">模拟评分触发条件</button><button data-debug="retention">预览会员挽留</button><button data-debug="quota">预览额度不足</button><button data-debug="paySuccess">预览购买成功</button><button data-debug="permission">预览权限说明</button><button data-debug="calendar">预览日历提醒</button><button data-debug="membershipTerms">预览会员与续费说明</button></div></div>
 <div><h3>页面与状态</h3><label class="devnote" for="route" style="margin:0 0 7px">页面跳转</label><select id="route" aria-label="页面跳转"></select><div class="devgrid states" style="margin-top:8px"><button data-debug="loading">AI 处理中</button><button data-debug="ocrfail">资料识别失败</button><button data-debug="aifail">AI 生成失败</button><button data-debug="empty">空学习记录</button><button data-debug="delete">删除确认</button></div><details class="devdetails"><summary>身份、次数与演示数据</summary><div id="debugStatus" class="devstatus"></div><div class="devgrid"><button data-debug="free">切换免费用户</button><button data-debug="vip">切换会员用户</button><button data-debug="exhaust">耗尽今日次数</button><button data-debug="resetQuota">恢复今日次数</button><button data-debug="vipExpired">模拟会员到期</button></div><button class="devbutton" data-debug="reset">重置全部演示数据</button></details></div>
@@ -1038,6 +1098,7 @@ function render() {
     updateDebugStatus();
     routeSelect.value = !S.onboard && route === 'home' ? 'onboarding' : route;
     attachRail();
+    attachReader();
 }
 
 /* --- 调试中心事件绑定 --- */
@@ -1408,19 +1469,34 @@ function dismissRetention() {
     updateDebugStatus();
 }
 
-function closeVip() {
-    const invite = onboardVipPending && !S.rating && S.ratingDismiss !== day() && !S.ratingInvites.includes(day());
-    onboardVipPending = false;
-    S.retentionDismiss = day();
-    if (invite) S.ratingInvites.push(day());
-    save();
+function exitVip() {
+    stayVip();
     _origCloseVip();
-    if (invite) laterModal(() => {
-        if (!document.querySelector('#app .panel') && !S.rating) {
-            ratingDraft = 0;
-            complianceModal('rating');
-        }
-    }, 240);
+}
+
+function closeVip() {
+    // 新用户流程结束后的会员页：退出时只弹一次真实体验评分
+    if (onboardVipPending) {
+        const invite = !S.rating && S.ratingDismiss !== day() && !S.ratingInvites.includes(day());
+        onboardVipPending = false;
+        S.retentionDismiss = day();
+        if (invite) S.ratingInvites.push(day());
+        save();
+        _origCloseVip();
+        if (invite) laterModal(() => {
+            if (!document.querySelector('#app .panel') && !S.rating) {
+                ratingDraft = 0;
+                complianceModal('rating');
+            }
+        }, 240);
+        return;
+    }
+    // 从其他页面进入会员页：退出前挽留一次，确认后回到进入前的页面
+    if (!vip() && S.retentionDismiss !== day()) {
+        complianceModal('retention');
+        return;
+    }
+    _origCloseVip();
 }
 
 function replayOnboarding() {
@@ -1465,7 +1541,8 @@ function complianceModal(kind, opt = {}) {
              + '<div class="retain-compare"><div>免费体验<small><strong>部分资料 · 有限次数</strong></small></div><div class="vip">VIP 会员<small><strong>全部资料 · 畅学不限</strong></small></div></div>'
              + '<div class="retain-offer"><div><b>年度会员 ¥188</b><br><small>季度 ¥88 · 月度 ¥38 · 一次性购买，到期不续费</small></div><span class="roundtag">按需选择</span></div>'
              + '<div class="compliance-note">不含自动续费；关闭弹窗后仍可继续使用免费学习功能。</div>';
-        foot = btn('查看会员方案', 'stayVip()', 'primary') + btn('继续免费学习', 'dismissRetention()', 'secondary');
+        foot = btn('查看会员方案', 'stayVip()', 'primary')
+             + btn('继续免费学习', onboardVipPending ? 'dismissRetention()' : 'exitVip()', 'secondary');
         closeAction = 'stayVip()';
     } else if (kind === 'quota') {
         t = '今日体验次数已用完';
@@ -1474,7 +1551,7 @@ function complianceModal(kind, opt = {}) {
     } else if (kind === 'paySuccess') {
         t = '开通成功';
         body = '<div class="retain-hero"><span class="tag">WELCOME VIP</span><h4>会员权益已生效</h4><p>完整资料库、AI 督背与智能出题已全部解锁</p></div><p class="muted">一次性购买，到期不续费，不含自动续费；可在「会员权益」页查看有效期。</p>';
-        foot = btn('开始学习', 'closeSheet();switchTab("home")', 'primary') + btn('查看会员', 'closeSheet();go("vip")', 'secondary');
+        foot = btn('继续学习', 'closeSheet()', 'primary') + btn('查看会员', 'closeSheet();go("vip")', 'secondary');
     } else if (kind === 'permission') {
         t = opt.title || '权限与隐私保护';
         body = '<div class="compliance-note">' + e(opt.desc || '仅用于在你设备上完成资料识别，未经允许不会上传个人信息。你也可以随时改用手动输入。') + '</div><p class="muted">所有学习资料与记录默认保存在本机，可在「设置与偏好」中管理或清除。</p>';
@@ -1605,11 +1682,41 @@ function toolsHtml() {
         + '<div class="profilegroup">' + listitem('settings', '设置与偏好', '昵称、提醒与数据管理', "go('settings')") + listitem('help', '帮助与反馈', '使用说明及反馈', "go('help')") + listitem('shield', '会员与续费说明', '一次性套餐 · 到期不续费', 'complianceModal("membershipTerms")') + '</div>';
 }
 
-/* ===== V4.1 全文阅读 + 底部工具栏（点开资料先读全文，再自选工具） ===== */
+/* ===== V4.2 备忘录式阅读页：涂鸦 / 页内两类挖空 / 朗读小弹窗 ===== */
+let rsDoodleOn = false, rsErase = false, rsColor = '#235748', rsSize = 2.6, rsDrawing = false, rsStroke = null;
+let rsManualOn = false, rsHidden = true, rsSelPop = null, rsPending = null, rsAudioRange = false;
+let rsAudioOpen = false, rsAudioPlaying = false, rsAudioTimer = null, rsAudioPos = 0, rsAudioSpeed = 1;
+let rsAudioText = '', rsAudioLabel = '全文', rsAudioCharged = false;
+
+function rsBlanks() {
+    S.readerBlanks = S.readerBlanks || {};
+    const id = doc().id;
+    return S.readerBlanks[id] || (S.readerBlanks[id] = []);
+}
+function rsDoodles() {
+    S.doodles = S.doodles || {};
+    const id = doc().id;
+    return S.doodles[id] || (S.doodles[id] = []);
+}
+
+function readerPara(d, x, i, isLocked) {
+    const text = isLocked ? (i === 0 ? x.slice(0, 55) + '…' : '开通 VIP 后查看完整原文') : x;
+    const iv = ((S.readerBlanks || {})[d.id] || []).filter(b => b.p === i && b.s < b.e && b.e <= text.length).sort((a, b) => a.s - b.s);
+    let html = '', cur = 0;
+    iv.forEach(b => {
+        if (b.s < cur) return;
+        html += e(text.slice(cur, b.s));
+        html += '<span class="reader-blank' + (rsHidden ? '' : ' on') + '" role="button" tabindex="0" data-p="' + i + '" data-s="' + b.s + '" data-e="' + b.e + '" ' + A('toggleBlank(this)') + '>' + e(text.slice(b.s, b.e)) + '</span>';
+        cur = b.e;
+    });
+    html += e(text.slice(cur));
+    return '<p class="reader-p" id="rp-' + i + '" data-no="' + String(i + 1).padStart(2, '0') + '">' + html + '</p>';
+}
+
 function readerHtml(d) {
     const p = progress(d), ps = parts(d), isLocked = locked(d);
-    const body = ps.map((x, i) => '<p class="reader-p" id="rp-' + i + '"><span class="rp-no">' + String(i + 1).padStart(2, '0') + '</span>' + e(isLocked ? (i === 0 ? x.slice(0, 55) + '…' : '开通 VIP 后查看完整原文') : x) + '</p>').join('');
-    return '<div class="reader">'
+    const body = ps.map((x, i) => readerPara(d, x, i, isLocked)).join('');
+    return '<div class="reader' + (rsDoodleOn ? ' doodling' : '') + (rsManualOn ? ' blanking' : '') + '">'
         + '<div class="reader-summary">'
         + '<div class="reader-tags"><span class="roundtag">' + e(d.cat) + '</span>'
         + (ctx.review ? '<span class="roundtag gold">待复习</span>' : '')
@@ -1618,26 +1725,24 @@ function readerHtml(d) {
         + '<div class="reader-prog"><div class="progress"><i style="width:' + p + '%"></i></div><strong>' + p + '%</strong><span>掌握进度</span></div>'
         + '</div>'
         + (isLocked ? '<div class="notice reader-lock">' + ic('lock') + ' 当前为内容预览，开通 VIP 解锁全文与全部背书工具。</div>' : '')
-        + '<div class="reader-bar"><span>全文阅读</span><button ' + A('catalogModal()') + '>' + ic('book') + ' 目录 · ' + ps.length + ' 段</button></div>'
-        + '<div class="reader-body">' + body + '</div>'
+        + '<div class="reader-bar"><span>全文阅读' + (rsManualOn ? ' · 选词挖空中' : rsDoodleOn ? ' · 涂鸦中' : '') + '</span><button ' + A('catalogModal()') + '>' + ic('book') + ' 目录 · ' + ps.length + ' 段</button></div>'
+        + (rsDoodleOn ? doodlePalette() : '')
+        + (rsManualOn ? '<div class="manual-hint">' + ic('blank') + '<span>在原文中拖选文字，点小窗「挖空」即可标记；点挖空处可显示／隐藏</span>' + btn('完成', 'toggleManualMode()', 'link') + '</div>' : '')
+        + '<div class="reader-paper" id="readerPaper"><div class="reader-body" id="readerBody">' + body + '</div><canvas class="doodle-canvas" id="doodleCanvas"></canvas></div>'
+        + (rsManualOn ? '<div class="reader-clear">' + btn('清空本页挖空', 'clearReaderBlanks()', 'link') + '<span>已挖空 ' + (((S.readerBlanks || {})[d.id] || []).length) + ' 处</span></div>' : '')
         + (S.quizzes.some(q => q.doc === d.id) ? section('测试记录') + S.quizzes.filter(q => q.doc === d.id).map(q => listitem('quiz', q.questions.length + '题练习', q.finished ? '已完成 · 可查看' : '未完成 · 继续答题', 'openSavedQuiz(' + J(q.id) + ')')).join('') : '')
         + '</div>';
 }
 
 function readerTools(d) {
     const items = [
-        ['blank', '挖空', "readerTool('blank')"],
-        ['speaker', '朗读', "readerTool('read')"],
-        ['quiz', 'AI出题', "readerTool('quiz')"],
-        ['spark', 'AI督背', "readerTool('coach')"],
-        ['mic', '录音背书', "readerTool('record')"],
-        ['cards', '智能闪卡', "readerTool('flash')"],
-        ['paste', '笔记', "readerTool('notes')"],
-        ['edit', '块编辑', "readerTool('edit')"],
-        ['compass', '发现', "readerTool('discover')"]
+        ['edit', '涂鸦', 'doodle'], ['blank', '手动挖空', 'manual'], ['spark', 'AI挖空', 'aiblank'],
+        ['eye', rsHidden ? '显示答案' : '隐藏答案', 'show'], ['speaker', '朗读', 'audio'],
+        ['quiz', 'AI出题', 'quiz'], ['chat', 'AI督背', 'coach'], ['mic', '录音背书', 'record'],
+        ['cards', '智能闪卡', 'flash'], ['paste', '笔记', 'notes'], ['file', '块编辑', 'edit'], ['compass', '发现', 'discover']
     ];
     return '<div class="readerbar" role="toolbar" aria-label="学习工具">'
-        + items.map(x => '<button class="rt-item" ' + A(x[2]) + '><span class="rt-ico">' + ic(x[0]) + '</span><span>' + x[1] + '</span></button>').join('')
+        + items.map(x => '<button class="rt-item' + ((x[2] === 'doodle' && rsDoodleOn) || (x[2] === 'manual' && rsManualOn) || (x[2] === 'audio' && rsAudioOpen) ? ' active' : '') + '" data-tool="' + x[2] + '" ' + A("readerTool('" + x[2] + "')") + '><span class="rt-ico">' + ic(x[0]) + '</span><span>' + x[1] + '</span></button>').join('')
         + '</div>';
 }
 
@@ -1645,8 +1750,11 @@ function readerTool(k) {
     const d = doc();
     if (k === 'discover') return go('tools');
     if (locked(d)) return pay('开通 VIP 解锁全文与背书工具', () => readerTool(k));
-    if (k === 'blank') return openBlankPicker();
-    if (k === 'read') return startRead();
+    if (k === 'doodle') return toggleDoodle();
+    if (k === 'manual') return toggleManualMode();
+    if (k === 'aiblank') return aiBlankHere();
+    if (k === 'show') return toggleAllBlanks();
+    if (k === 'audio') return openReaderAudio();
     if (k === 'quiz') return startQuiz();
     if (k === 'coach') return startCoach();
     if (k === 'record') return startRecordBack();
@@ -1655,13 +1763,329 @@ function readerTool(k) {
     if (k === 'edit') return d.official ? toast('官方资料不可编辑') : go('edit', { id: d.id });
 }
 
+/* --- 涂鸦 --- */
+function toggleDoodle() {
+    rsManualOn = false;
+    resetSel();
+    rsDoodleOn = !rsDoodleOn;
+    repaint();
+    toast(rsDoodleOn ? '涂鸦已开启，可在原文上写画' : '涂鸦已收起');
+}
+
+function doodlePalette() {
+    const colors = ['#235748', '#b2603f', '#345f86', '#8a6524'];
+    return '<div class="doodle-palette" id="doodlePalette">'
+        + '<span class="dp-label">标记</span>'
+        + colors.map(c => '<button class="dp-color' + (!rsErase && rsColor === c ? ' on' : '') + '" style="background:' + c + '" aria-label="选择颜色" ' + A('setDoodleColor(' + J(c) + ')') + '></button>').join('')
+        + '<button class="dp-size' + (rsSize > 3 ? ' on' : '') + '" ' + A('setDoodleSize()') + '>' + (rsSize > 3 ? '粗' : '细') + '</button>'
+        + '<button class="dp-tool' + (rsErase ? ' on' : '') + '" ' + A('toggleDoodleErase()') + '>橡皮</button>'
+        + '<button class="dp-tool" ' + A('clearDoodle()') + '>清空</button>'
+        + '<button class="dp-done" ' + A('toggleDoodle()') + '>完成</button>'
+        + '</div>';
+}
+
+function setDoodleColor(c) { rsColor = c; rsErase = false; refreshPalette(); }
+function setDoodleSize() { rsSize = rsSize > 3 ? 2.6 : 5; refreshPalette(); }
+function toggleDoodleErase() { rsErase = !rsErase; refreshPalette(); }
+function refreshPalette() {
+    const el = document.querySelector('#doodlePalette');
+    if (el) el.outerHTML = doodlePalette();
+}
+function clearDoodle() {
+    rsDoodles().length = 0;
+    save();
+    rsRedraw();
+    toast('已清空涂鸦');
+}
+function rsRedraw() {
+    const c = document.querySelector('#doodleCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    rsDoodles().forEach(s => {
+        ctx.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = s.erase ? 'rgba(0,0,0,1)' : s.color;
+        ctx.lineWidth = s.size * (s.erase ? 5 : 1);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        s.pts.forEach((pt, i) => {
+            const x = pt[0] * c.width, y = pt[1] * c.height;
+            i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        if (s.pts.length === 1) ctx.lineTo(s.pts[0][0] * c.width + .1, s.pts[0][1] * c.height + .1);
+        ctx.stroke();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+}
+function initDoodle() {
+    const c = document.querySelector('#doodleCanvas'), paper = document.querySelector('#readerPaper');
+    if (!c || !paper) return;
+    const r = paper.getBoundingClientRect();
+    c.width = Math.max(1, Math.round(r.width));
+    c.height = Math.max(1, Math.round(r.height));
+    rsRedraw();
+    c.addEventListener('pointerdown', ev => {
+        if (!rsDoodleOn) return;
+        ev.preventDefault();
+        c.setPointerCapture(ev.pointerId);
+        rsDrawing = true;
+        const b = c.getBoundingClientRect();
+        rsStroke = { color: rsColor, size: rsSize, erase: rsErase, pts: [[(ev.clientX - b.left) / b.width, (ev.clientY - b.top) / b.height]] };
+        rsDoodles().push(rsStroke);
+    });
+    c.addEventListener('pointermove', ev => {
+        if (!rsDrawing || !rsStroke) return;
+        const b = c.getBoundingClientRect();
+        rsStroke.pts.push([(ev.clientX - b.left) / b.width, (ev.clientY - b.top) / b.height]);
+        rsRedraw();
+    });
+    const end = () => { if (rsDrawing) { rsDrawing = false; rsStroke = null; save(); } };
+    c.addEventListener('pointerup', end);
+    c.addEventListener('pointercancel', end);
+}
+
+/* --- 手动挖空 / AI挖空 --- */
+function toggleManualMode() {
+    rsDoodleOn = false;
+    resetSel();
+    rsManualOn = !rsManualOn;
+    repaint();
+    toast(rsManualOn ? '拖选原文文字，即可就地挖空' : '已结束手动挖空');
+}
+function hideSelPop() { if (rsSelPop) { rsSelPop.remove(); rsSelPop = null; } }
+function resetSel() { hideSelPop(); rsPending = null; }
+function showSelPop(rect) {
+    hideSelPop();
+    const app = document.querySelector('#app'), ar = app.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'sel-pop';
+    el.innerHTML = '<button class="sp-main" ' + A('applyManualBlank()') + '>挖空</button><button ' + A('hideSelPop()') + '>取消</button>';
+    el.style.left = Math.max(10, Math.min(ar.width - 130, rect.left + rect.width / 2 - ar.left - 62)) + 'px';
+    el.style.top = Math.max(50, Math.min(ar.height - 112, rect.bottom - ar.top + 8)) + 'px';
+    app.append(el);
+    rsSelPop = el;
+}
+function handleSelection() {
+    if ((!rsManualOn && !rsAudioRange) || rsDoodleOn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) { if (rsManualOn) resetSel(); return; }
+    const r = sel.getRangeAt(0);
+    const node = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement;
+    const pEl = node?.closest?.('.reader-p');
+    const body = document.querySelector('#readerBody');
+    if (!pEl || !body || !body.contains(pEl)) { if (rsManualOn) resetSel(); return; }
+    const text = r.toString();
+    if (!text.trim()) return;
+    if (rsAudioRange) {
+        rsAudioText = text;
+        rsAudioLabel = '已选 ' + text.length + ' 字';
+        rsAudioPos = 0;
+        rsAudioRange = false;
+        sel.removeAllRanges();
+        refreshAudio();
+        toast('已设置朗读区域');
+        return;
+    }
+    const pre = document.createRange();
+    pre.selectNodeContents(pEl);
+    pre.setEnd(r.startContainer, r.startOffset);
+    rsPending = { p: Number(pEl.id.replace('rp-', '')), s: pre.toString().length, e: pre.toString().length + text.length };
+    showSelPop(r.getBoundingClientRect());
+}
+function applyManualBlank() {
+    if (!rsPending) return;
+    const arr = rsBlanks();
+    for (let i = arr.length - 1; i >= 0; i--)
+        if (arr[i].p === rsPending.p && arr[i].s < rsPending.e && rsPending.s < arr[i].e) arr.splice(i, 1);
+    arr.push({ p: rsPending.p, s: rsPending.s, e: rsPending.e, ai: false });
+    save();
+    resetSel();
+    window.getSelection()?.removeAllRanges();
+    redrawParas();
+    toast('已挖空，点一下可显示答案');
+}
+function redrawParas() {
+    const body = document.querySelector('#readerBody');
+    if (!body) return;
+    const d = doc(), ps = parts(d), isLocked = locked(d);
+    body.innerHTML = ps.map((x, i) => readerPara(d, x, i, isLocked)).join('');
+    attachSelection();
+    initDoodle();
+    const cnt = document.querySelector('.reader-clear span');
+    if (cnt) cnt.textContent = '已挖空 ' + rsBlanks().length + ' 处';
+}
+function clearReaderBlanks() {
+    rsBlanks().length = 0;
+    save();
+    redrawParas();
+    toast('已清空本页挖空');
+}
+function aiBlankHere() {
+    if (!can('blank')) return pay('AI挖空体验已用完', () => aiBlankHere());
+    consume('blank');
+    const d = doc(), arr = rsBlanks();
+    arr.length = 0;
+    parts(d).forEach((p, pi) => {
+        let off = 0;
+        chunks(p).forEach((x, i) => {
+            if (/[\u3400-\u9fffA-Za-z0-9]/.test(x) && x.length >= 2 && ((i * 37 + pi * 11) % 100) < 34) arr.push({ p: pi, s: off, e: off + x.length, ai: true });
+            off += x.length;
+        });
+    });
+    save();
+    redrawParas();
+    toast(vip() ? '已按语义生成挖空' : '已生成挖空 · 剩余体验 ' + quota('blank') + ' 次');
+}
+function toggleBlank(el) { el.classList.toggle('on'); }
+function toggleAllBlanks() {
+    rsHidden = !rsHidden;
+    document.querySelectorAll('.reader-blank').forEach(x => x.classList.toggle('on', !rsHidden));
+    const b = document.querySelector('.rt-item[data-tool="show"]');
+    if (b) b.lastElementChild.textContent = rsHidden ? '显示答案' : '隐藏答案';
+}
+
+/* --- 朗读小弹窗 --- */
+function rsDuration() { return Math.max(6, Math.round((rsAudioText || doc().text).length / 4 / rsAudioSpeed)); }
+function rsFmt(n) { n = Math.max(0, Math.floor(n)); return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); }
+function audioHtml() {
+    const dur = rsDuration(), pct = Math.min(100, dur ? rsAudioPos / dur * 100 : 0);
+    return '<div class="ma-head"><b>语音朗读</b><button aria-label="关闭" ' + A('closeReaderAudio()') + '>' + ic('close') + '</button></div>'
+        + '<div class="ma-range"><span>朗读范围</span><button ' + A('pickAudioRange()') + '>' + ic('edit') + ' 划区选择</button>'
+        + (rsAudioLabel !== '全文' ? '<button class="ma-reset" ' + A('resetAudioRange()') + '>全文</button>' : '') + '<em id="maRangeLabel">' + e(rsAudioLabel) + '</em></div>'
+        + (rsAudioRange ? '<div class="ma-tip">请在上方原文中拖选要朗读的内容</div>' : '')
+        + '<div class="ma-progress"><div class="ma-track"><i id="maBar" style="width:' + pct + '%"></i></div><div class="ma-times"><span id="maCur">' + rsFmt(rsAudioPos) + '</span><span>' + rsFmt(dur) + '</span></div></div>'
+        + '<div class="ma-ctrl"><button ' + A('audioSeek(-5)') + '>−5s</button><button class="ma-play" aria-label="' + (rsAudioPlaying ? '暂停' : '播放') + '" ' + A('audioToggle()') + '>' + ic(rsAudioPlaying ? 'pause' : 'play') + '</button><button ' + A('audioSeek(5)') + '>+5s</button></div>'
+        + '<div class="ma-speed"><span>倍速</span>' + [0.75, 1, 1.25, 1.5].map(v => '<button class="' + (rsAudioSpeed === v ? 'on' : '') + '" ' + A('audioSpeedSet(' + v + ')') + '>' + v + '×</button>').join('') + '</div>'
+        + '<div class="ma-quota">' + (vip() ? 'VIP 正常使用不限' : '剩余免费体验 ' + quota('tts') + ' 次') + '<button ' + A('closeReaderAudio();pay("了解会员权益")') + '>了解会员</button></div>';
+}
+function refreshAudio() {
+    const el = document.querySelector('#miniAudio');
+    if (el) el.innerHTML = audioHtml();
+}
+function openReaderAudio() {
+    if (rsAudioOpen) return closeReaderAudio();
+    rsAudioText = doc().text;
+    rsAudioLabel = '全文';
+    rsAudioPos = 0;
+    rsAudioCharged = false;
+    rsAudioOpen = true;
+    const el = document.createElement('div');
+    el.className = 'mini-audio';
+    el.id = 'miniAudio';
+    el.innerHTML = audioHtml();
+    document.querySelector('#app').append(el);
+    const b = document.querySelector('.rt-item[data-tool="audio"]');
+    if (b) b.classList.add('active');
+}
+function closeReaderAudio() {
+    try { window.speechSynthesis.cancel(); } catch {}
+    clearInterval(rsAudioTimer);
+    rsAudioTimer = null;
+    rsAudioPlaying = false;
+    rsAudioOpen = false;
+    rsAudioRange = false;
+    rsAudioCharged = false;
+    document.querySelector('#miniAudio')?.remove();
+    document.querySelector('.rt-item[data-tool="audio"]')?.classList.remove('active');
+}
+function audioToggle() {
+    if (rsAudioPlaying) {
+        try { window.speechSynthesis.cancel(); } catch {}
+        clearInterval(rsAudioTimer);
+        rsAudioPlaying = false;
+        refreshAudio();
+        return;
+    }
+    if (!vip() && !rsAudioCharged && !can('tts')) return pay('朗读免费体验已用完', () => audioToggle());
+    if (!vip() && !rsAudioCharged) { consume('tts'); rsAudioCharged = true; }
+    audioStart(rsAudioPos);
+}
+function audioStart(pos) {
+    try { window.speechSynthesis.cancel(); } catch {}
+    clearInterval(rsAudioTimer);
+    const text = rsAudioText || doc().text, dur = rsDuration();
+    rsAudioPos = Math.max(0, Math.min(dur, pos));
+    if (rsAudioPos >= dur) rsAudioPos = 0;
+    const cut = text.slice(Math.floor(rsAudioPos / dur * text.length));
+    if (window.speechSynthesis) {
+        const s = new SpeechSynthesisUtterance(cut);
+        s.lang = 'zh-CN';
+        s.rate = rsAudioSpeed;
+        s.onend = () => {
+            if (!rsAudioPlaying) return;
+            rsAudioPlaying = false;
+            clearInterval(rsAudioTimer);
+            rsAudioPos = dur;
+            session('语音朗读', Math.max(10, Math.round(text.length / 4)), doc().id, .4);
+            refreshAudio();
+        };
+        try { window.speechSynthesis.speak(s); } catch {}
+    }
+    rsAudioPlaying = true;
+    rsAudioTimer = setInterval(() => {
+        if (!rsAudioPlaying) return;
+        rsAudioPos = Math.min(dur, rsAudioPos + 1);
+        if (rsAudioPos >= dur) { rsAudioPlaying = false; clearInterval(rsAudioTimer); }
+        refreshAudio();
+    }, 1000);
+    refreshAudio();
+}
+function audioSeek(n) {
+    const dur = rsDuration();
+    rsAudioPos = Math.max(0, Math.min(dur, rsAudioPos + n));
+    if (rsAudioPlaying) audioStart(rsAudioPos);
+    else refreshAudio();
+}
+function audioSpeedSet(v) {
+    rsAudioSpeed = v;
+    rsAudioPos = 0;
+    if (rsAudioPlaying) audioStart(0);
+    else refreshAudio();
+}
+function pickAudioRange() {
+    rsAudioRange = true;
+    rsManualOn = false;
+    resetSel();
+    refreshAudio();
+    toast('在原文中拖选要朗读的区域');
+}
+function resetAudioRange() {
+    rsAudioText = doc().text;
+    rsAudioLabel = '全文';
+    rsAudioPos = 0;
+    rsAudioRange = false;
+    if (rsAudioPlaying) audioStart(0);
+    else refreshAudio();
+}
+
+/* --- render 钩子：每次渲染后重新挂载阅读页交互 --- */
+function attachSelection() {
+    const body = document.querySelector('#readerBody');
+    if (!body) return;
+    body.addEventListener('mouseup', handleSelection);
+    body.addEventListener('touchend', () => setTimeout(handleSelection, 30));
+}
+function attachReader() {
+    const wasPlaying = rsAudioPlaying || rsAudioTimer;
+    if (route !== 'detail') {
+        if (wasPlaying || rsAudioOpen) closeReaderAudio();
+        resetSel();
+        rsDoodleOn = false;
+        rsManualOn = false;
+        return;
+    }
+    if (wasPlaying || rsAudioOpen) closeReaderAudio();
+    initDoodle();
+    attachSelection();
+}
+
 function catalogModal() {
     const ps = parts(doc());
     modal('全文目录', '<div class="catlist">' + ps.map((p, i) =>
         '<button ' + A('scrollToPart(' + i + ')') + '><span class="rp-no">' + String(i + 1).padStart(2, '0') + '</span><b>' + e(p.slice(0, 22)) + (p.length > 22 ? '…' : '') + '</b></button>'
-    ).join('') + '</div>');
+    ).join('') + '</div>' + '<div style="height:10px"></div>'
+        + btn('进入按段背诵', 'closeSheet();startLearn()', 'secondary', 'book'));
 }
-
 function scrollToPart(i) {
     closeSheet();
     const el = document.querySelector('#rp-' + i);
@@ -1688,67 +2112,6 @@ function startRecordBack() {
         if (!can('coach')) return pay('录音背书免费体验已使用', () => go('coach', { id, mode: 1, tool: 'record' }));
         go('coach', { id, mode: 1, tool: 'record' });
     });
-}
-
-function openBlankPicker() {
-    const d = doc();
-    if (locked(d)) return pay('解锁会员资料', () => openBlankPicker());
-    const n = (d.manual || []).length;
-    modal('选择挖空方式', '<div class="blankpicker">'
-        + '<div class="bp-tip">选择生成方式，进入后可点击「？」核对答案</div>'
-        + '<div class="bp-grid">' + [
-            ['spark', 'AI挖空', '按语义智能生成', 'blankPick(0)'],
-            ['edit', '挖空刷', '点选词句自己挖', 'blankPick(1)'],
-            ['blank', '规则挖空', '按固定间隔生成', 'blankPick(2)'],
-            ['cards', '模板挖空', '按关键词模板生成', 'blankPick(3)']
-        ].map(x => '<button class="bp-item" ' + A(x[3]) + '><span class="chipicon">' + ic(x[0]) + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join('')
-        + '</div>'
-        + '<div class="bp-foot"><span>已挖空 ' + n + ' 处</span>' + btn('清空全部', 'clearDocBlanks()', 'outline') + '</div>'
-        + '</div>');
-}
-
-function clearDocBlanks() {
-    const d = doc();
-    d.manual = [];
-    save();
-    closeSheet();
-    repaint();
-    toast('已清空挖空设置');
-}
-
-function blankPick(mode) {
-    closeSheet();
-    const d = doc(), id = d.id;
-    if (mode === 0) {
-        if (!d.blanks && !can('blank')) return pay('AI挖空免费体验已用完', () => blankPick(0));
-        if (!d.blanks) { d.blanks = true; consume('blank'); save(); }
-        learn = { level: 1, part: 0, reveal: [], manual: [], mode: 'ai', editing: false };
-        go('learn', { id, review: !!ctx.review });
-    } else if (mode === 1) {
-        learn = { level: 1, part: 0, reveal: [], manual: d.manual || [], mode: 'manual', editing: true };
-        go('learn', { id, review: !!ctx.review });
-        toast('点击词句选择或取消挖空，完成后点「完成选词」');
-    } else if (mode === 2) {
-        d.manual = [];
-        parts(d).forEach((p, pi) => {
-            const valid = chunks(p).map((x, i) => /[\u3400-\u9fffA-Za-z0-9]/.test(x) ? i : -1).filter(i => i >= 0);
-            valid.forEach((v, i) => { if (i % 6 === 2) d.manual.push(pi + ':' + v); });
-        });
-        save();
-        learn = { level: 1, part: 0, reveal: [], manual: d.manual, mode: 'manual', editing: false };
-        go('learn', { id, review: !!ctx.review });
-        toast('已按规则生成挖空');
-    } else {
-        const keys = ['不以', '学', '之', '者', '也', '则', '故', '而', '其', '是', '有', '为'];
-        d.manual = [];
-        parts(d).forEach((p, pi) => {
-            chunks(p).forEach((x, i) => { if (keys.some(k => x.includes(k))) d.manual.push(pi + ':' + i); });
-        });
-        save();
-        learn = { level: 1, part: 0, reveal: [], manual: d.manual, mode: 'manual', editing: false };
-        go('learn', { id, review: !!ctx.review });
-        toast('已按模板关键词生成挖空');
-    }
 }
 
 render();
