@@ -2343,11 +2343,10 @@ function closeVip() {
   if (route !== 'vip') return __v44ExitVipBase();
   if (!rsVipRetShown) {
     rsVipRetShown = true;
-    onboardVipPending = false;
     complianceModal('retention');
     return;
   }
-  __v44ExitVipBase();
+  exitVip();
 }
 function exitVip() {
   rsVipRetShown = true;
