@@ -2711,4 +2711,161 @@ render=function(){
   }
 };
 </script>
+<style>
+/* V4.9: tool-specific floating controls, anchored selection popover and larger dock */
+.reader-workbench .reader-mode-float{position:sticky;top:0;z-index:35;margin:0 -5px 13px;padding:9px 10px;border:1px solid #e3e6df;border-radius:15px;background:rgba(255,255,252,.97);box-shadow:0 4px 14px rgba(29,43,35,.10);backdrop-filter:blur(14px)}
+.reader-mode-float .rmf-row{display:flex;align-items:center;gap:8px;min-height:38px}
+.reader-mode-float .rmf-row+.rmf-row{margin-top:7px}
+.reader-mode-float .rmf-title{flex:1;min-width:0;color:#526057;font-size:12px;font-weight:760;white-space:nowrap}
+.reader-mode-float .rmf-btn{height:37px;flex:none;padding:0 12px;border:1px solid #dfe4dc;border-radius:11px;background:#f7f8f4;color:#345748;font-size:12px;font-weight:750;white-space:nowrap}
+.reader-mode-float .rmf-btn:disabled{opacity:.42}
+.reader-mode-float .rmf-btn.clear{color:#9b5147;background:#fff8f6;border-color:#f0d8d3}
+.reader-mode-float .rmf-colors{display:flex;align-items:center;gap:8px}
+.reader-mode-float .rmf-color{width:27px;height:27px;padding:0;border:2px solid #fff;outline:1px solid #d7ddd5;border-radius:50%;flex:none}
+.reader-mode-float .rmf-color.on{outline:2px solid #263e33;outline-offset:2px}
+.reader-mode-float .rmf-size{height:32px;min-width:36px;border:1px solid #dfe4dc;border-radius:9px;background:#f7f8f4;color:#526057;font-size:11px;font-weight:750}
+.reader-mode-float .rmf-size.on{background:#e7efe8;border-color:#8da99a;color:#245a47}
+.reader-mode-float .rmf-eraser{height:33px;padding:0 10px;border:1px solid #dfe4dc;border-radius:9px;background:#f7f8f4;color:#526057;font-size:11px;font-weight:740}
+.reader-mode-float .rmf-eraser.on{background:#e7efe8;border-color:#8da99a;color:#245a47}
+.reader-workbench .reader-paper{overflow:visible}
+.reader-selection-pop{position:absolute;z-index:80;display:flex;align-items:center;gap:5px;padding:5px;background:#252925;color:#fff;border-radius:13px;box-shadow:0 7px 22px #1f2a2140;white-space:nowrap}
+.reader-selection-pop:before{content:"";position:absolute;left:var(--arrow-left,50%);width:12px;height:12px;background:#252925;transform:translateX(-50%) rotate(45deg)}
+.reader-selection-pop.below:before{top:-6px}
+.reader-selection-pop.above:before{bottom:-6px}
+.reader-selection-pop button{position:relative;z-index:1;min-height:39px;padding:0 12px;border-radius:10px;color:#fff;font-size:13px;font-weight:740}
+.reader-selection-pop .sp-main{background:#fff;color:#294d3f}
+.reader-selection-pop button+button{background:transparent}
+.reader-selection-pop button:active{background:#424842}
+.doc-tool-dock{gap:8px;padding:10px 14px calc(11px + env(safe-area-inset-bottom))}
+.doc-tool-primary{gap:9px}
+.doc-tool-primary button{height:70px!important;border-radius:18px!important;font-size:16px!important;gap:9px!important}
+.doc-tool-primary button .dock-ico{width:25px;height:25px}
+.doc-tool-primary button svg{width:24px;height:24px}
+.doc-tool-secondary{gap:4px}
+.doc-tool-secondary button{height:62px!important;border-radius:13px!important;font-size:12px!important;gap:5px!important}
+.doc-tool-secondary .dock-ico{width:25px;height:25px}
+.doc-tool-secondary svg{width:23px;height:23px}
+.header .right .reader-settings-button{width:40px;height:40px;min-width:40px;border:1px solid #e4e6de;border-radius:13px;background:#fff;color:#345748}
+.header .right .reader-settings-button svg{width:21px;height:21px}
+@media(max-width:380px){
+ .reader-mode-float{margin-left:-2px!important;margin-right:-2px!important;padding:8px}
+ .reader-mode-float .rmf-btn{padding:0 9px;font-size:11px}
+ .reader-mode-float .rmf-colors{gap:6px}
+ .doc-tool-primary button{height:64px!important;font-size:14px!important}
+ .doc-tool-secondary button{height:58px!important;font-size:10px!important}
+}
+</style>
+<script>
+/* V4.9: cloze and doodle have independent undo/clear histories */
+let rsDoodleHistory=[];
+function rsModeFloatMarkup(){
+  if(!rsManualOn&&!rsDoodleOn)return '';
+  if(rsManualOn){
+    const count=rsBlanks().length;
+    return '<div class="reader-mode-float" role="toolbar" aria-label="挖空编辑操作"><div class="rmf-row"><span class="rmf-title">挖空编辑 · '+count+' 处</span><button class="rmf-btn" '+A('readerUndo()')+' '+(rsEditHistory.length?'':'disabled')+'>↶ 撤销</button><button class="rmf-btn clear" '+A('clearReaderBlanks()')+' '+(count?'':'disabled')+'>全部取消</button></div></div>';
+  }
+  const colors=['#235748','#b2603f','#345f86','#8a6524'];
+  const sizes=[[2.2,'细'],[3.6,'中'],[5.2,'粗']];
+  return '<div class="reader-mode-float" role="toolbar" aria-label="涂鸦工具"><div class="rmf-row"><span class="rmf-title">涂鸦工具 · '+rsDoodles().length+' 笔</span><button class="rmf-btn" '+A('undoDoodleStroke()')+' '+(rsDoodleHistory.length?'':'disabled')+'>↶ 撤销上一笔</button><button class="rmf-btn clear" '+A('clearDoodle()')+' '+(rsDoodles().length?'':'disabled')+'>全部取消</button></div><div class="rmf-row"><span class="rmf-title">颜色与笔触</span><div class="rmf-colors">'+colors.map(c=>'<button class="rmf-color '+(!rsErase&&rsColor===c?'on':'')+'" style="background:'+c+'" aria-label="笔色 '+c+'" title="笔色" '+A('setDoodleColor('+J(c)+')')+'></button>').join('')+'</div>'+sizes.map(([v,n])=>'<button class="rmf-size '+(!rsErase&&rsSize===v?'on':'')+'" '+A('setDoodleSize('+v+')')+'>'+n+'</button>').join('')+'<button class="rmf-eraser '+(rsErase?'on':'')+'" '+A('toggleDoodleErase()')+'>橡皮</button></div></div>';
+}
+const _v49ReaderHtml=readerHtml;
+readerHtml=function(d){
+  let out=_v49ReaderHtml(d);
+  const cmdStart=out.indexOf('<div class="reader-command-bar">');
+  const summary=out.indexOf('<div class="reader-summary">',cmdStart);
+  if(cmdStart>=0&&summary>=0)out=out.slice(0,cmdStart)+out.slice(summary);
+  const open=out.indexOf('<div class="reader reader-workbench');
+  const end=out.indexOf('>',open);
+  if(open>=0&&end>=0)out=out.slice(0,end+1)+rsModeFloatMarkup()+out.slice(end+1);
+  return out;
+};
+function syncReaderModeFloat(){
+ const old=document.querySelector('.reader-mode-float');
+ if(old)old.outerHTML=rsModeFloatMarkup();
+}
+function readerModeClear(){
+ if(rsManualOn)return clearReaderBlanks();
+ if(rsDoodleOn)return clearDoodle();
+}
+function undoDoodleStroke(){
+ if(!rsDoodleHistory.length)return toast('没有可撤销的涂鸦');
+ S.doodles[doc().id]=JSON.parse(rsDoodleHistory.pop());save();rsRedraw();syncReaderModeFloat();toast('已撤销上一笔');
+}
+const _v49ClearDoodle=clearDoodle;
+clearDoodle=function(){
+ if(!rsDoodles().length)return;
+ rsDoodleHistory.push(JSON.stringify(rsDoodles()));if(rsDoodleHistory.length>50)rsDoodleHistory.shift();
+ rsDoodles().length=0;save();rsRedraw();syncReaderModeFloat();toast('已清除本页涂鸦');
+};
+setDoodleColor=function(c){rsColor=c;rsErase=false;syncReaderModeFloat();};
+setDoodleSize=function(v){rsSize=Number(v)||2.2;rsErase=false;syncReaderModeFloat();};
+toggleDoodleErase=function(){rsErase=!rsErase;syncReaderModeFloat();};
+const _v49InitDoodle=initDoodle;
+initDoodle=function(){
+ _v49InitDoodle();
+ const c=document.querySelector('#doodleCanvas');if(!c)return;
+ c.addEventListener('pointerdown',()=>{rsDoodleHistory.push(JSON.stringify(rsDoodles()));if(rsDoodleHistory.length>50)rsDoodleHistory.shift();},{capture:true});
+ c.addEventListener('pointerup',()=>{setTimeout(syncReaderModeFloat,0);});
+};
+const _v49ApplyManual=applyManualBlank;
+applyManualBlank=function(){_v49ApplyManual();syncReaderModeFloat();};
+const _v49ClearBlanks=clearReaderBlanks;
+clearReaderBlanks=function(){_v49ClearBlanks();syncReaderModeFloat();};
+const _v49ReaderUndo=readerUndo;
+readerUndo=function(){_v49ReaderUndo();syncReaderModeFloat();};
+const _v49HandleSelection=handleSelection;
+function positionReaderSelectionPop(pop,rect){
+ const paper=document.querySelector('#readerPaper');if(!paper)return;
+ const pr=paper.getBoundingClientRect(),w=pop.offsetWidth||220,h=pop.offsetHeight||50;
+ const center=rect.left+rect.width/2-pr.left;
+ const left=Math.max(8,Math.min(pr.width-w-8,center-w/2));
+ const below=(window.innerHeight-rect.bottom)>=h+18;
+ const top=below?rect.bottom-pr.top+11:rect.top-pr.top-h-11;
+ pop.classList.toggle('below',below);pop.classList.toggle('above',!below);
+ pop.style.left=Math.max(8,left)+'px';pop.style.top=Math.max(4,top)+'px';
+ pop.style.setProperty('--arrow-left',Math.max(13,Math.min(w-13,center-left))+'px');
+ paper.append(pop);rsSelPop=pop;
+}
+handleSelection=function(){
+ if(route!=='detail'||(!rsManualOn&&!rsAudioRange)||rsDoodleOn)return;
+ const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount){if(rsManualOn)resetSel();return;}
+ const r=sel.getRangeAt(0),node=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+ const pEl=node?.closest?.('.reader-p'),body=document.querySelector('#readerBody');if(!pEl||!body||!body.contains(pEl))return;
+ const text=r.toString();if(!text.trim())return;
+ const rect=r.getBoundingClientRect();hideSelPop();
+ if(rsAudioRange){
+  rsAudioPendingText=text;const pop=document.createElement('div');pop.className='reader-selection-pop';
+  pop.innerHTML='<button class="sp-main" '+A('confirmAudioSelection()')+'>确认朗读此段</button><button '+A('cancelAudioSelection()')+'>重新选择</button>';
+  positionReaderSelectionPop(pop,rect);return;
+ }
+ const pre=document.createRange();pre.selectNodeContents(pEl);pre.setEnd(r.startContainer,r.startOffset);
+ rsPending={p:Number(pEl.id.replace('rp-','')),s:pre.toString().length,e:pre.toString().length+text.length};
+ const pop=document.createElement('div');pop.className='reader-selection-pop';
+ pop.innerHTML='<button class="sp-main" '+A('applyManualBlank()')+'>确定挖空</button><button '+A('hideSelPop()')+'>取消选择</button>';
+ positionReaderSelectionPop(pop,rect);
+};
+const _v49ReaderTools=readerTools;
+readerTools=function(d){
+ const secondary=[['spark','AI挖空','aiblank'],['mic','AI督背','coach'],['cards','闪卡','flash'],['speaker','朗读','audio'],['more','更多','more']];
+ return '<div class="doc-tool-dock" role="toolbar" aria-label="文档学习工具"><div class="doc-tool-primary">'
+ +'<button class="'+(rsManualOn?'active':'')+'" aria-pressed="'+rsManualOn+'" '+A("readerTool('manual')")+'><span class="dock-ico">'+ic('blank')+'</span><span>选词挖空</span></button>'
+ +'<button class="'+(rsDoodleOn?'active':'')+'" aria-pressed="'+rsDoodleOn+'" '+A("readerTool('doodle')")+'><span class="dock-ico">'+ic('edit')+'</span><span>涂鸦</span></button>'
+ +'</div><div class="doc-tool-secondary">'+secondary.map(x=>'<button aria-label="'+x[1]+'" '+A("readerTool('"+x[2]+"')")+'><span class="dock-ico">'+ic(x[0])+'</span><span>'+x[1]+'</span></button>').join('')+'</div></div>';
+};
+const _v49Render=render;
+render=function(){
+ _v49Render();
+ if(route==='detail'){
+   document.querySelector('.reader-command-bar')?.remove();
+   const right=document.querySelector('.header .right');
+   if(right){
+     right.querySelector('button[aria-label="更多"]')?.remove();
+     if(!right.querySelector('.reader-settings-button')){
+       const b=document.createElement('button');b.className='ib reader-settings-button';b.setAttribute('aria-label','阅读设置');b.setAttribute('title','阅读设置');b.innerHTML=ic('settings');b.onclick=readingSettingsModal;right.append(b);
+     }
+   }
+   syncReaderModeFloat();
+ }
+};
+</script>
 </body></html>
