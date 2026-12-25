@@ -3008,4 +3008,15 @@ render=function(){
  }
 };
 </script>
+<script>
+/* V5.0 wording and fit refinement */
+const _v50RenderCue=render;
+render=function(){
+ _v50RenderCue();
+ if(route==='flash'){
+  const cue=document.querySelector('#flashCard span:last-child');
+  if(cue)cue.textContent='翻面核对后，选择标签自动进入下一张';
+ }
+};
+</script>
 </body></html>
